@@ -1436,6 +1436,17 @@ variant is no longer on the headline path.
   `θ = 1/4` is not universal in the all-smooth regime; the paper parity remains
   a genuine sparse-cutoff equidistribution input.
 
+
+- `RandomizedL19L20FromEpoch` proves that the concrete epoch family does **not**
+  determine the L19/L20.2/L20.4 analytic data: the epoch projection has
+  non-trivial fibres (`epoch_does_not_determine_l19`, `_l20_2`, `_l20_4`,
+  `epoch_determines_no_analytic_field`), and
+  `epochAnalyticEquiv : EpochAnalytic ≃ EpochFamily × AnalyticResidual` makes
+  the independence explicit. The three residual bundles are non-vacuous
+  (positive Poisson/zero-mode/thin losses, positive concentration loss,
+  positive L20.4 loss), but they are genuine additional data, not epoch
+  consequences.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
