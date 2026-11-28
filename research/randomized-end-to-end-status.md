@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave44.serialized_assembled_balancedEnvelopeInfimum_from_wave44Inputs`:
+`RandomizedPaperEndpointWave45.serialized_assembled_balancedEnvelopeInfimum_from_wave45Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor44 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor45 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1417,6 +1417,16 @@ a *weaker* record, not a proof of the effective Chebotarev estimate on the real
 cumulative count. The faithful endpoint remains Wave 41 (genuine `cheb`); a
 Wave-45 agent is combining the Wave-44 L27 reduction with the faithful Wave-41
 L34 so that the headline record again contains the genuine `cheb` field.
+
+
+### Wave 45: faithful Chebotarev restored
+
+`RandomizedPaperEndpointWave45` combines the Wave-44 L27 reduction with the
+**faithful** Wave-41 L34 block (genuine `cheb`, no canonical `count`). The
+endpoint is `serialized_assembled_balancedEnvelopeInfimum_from_wave45Inputs`;
+the residual list is the Wave-44 list with `cZ_pos` replaced by the genuine
+`cheb` (`wave45RemainingFieldNames_eq_wave44_replace`). The canonical-count
+variant is no longer on the headline path.
 
 ## What is not proved
 
