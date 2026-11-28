@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave43.serialized_assembled_balancedEnvelopeInfimum_from_wave43Inputs`:
+`RandomizedPaperEndpointWave44.serialized_assembled_balancedEnvelopeInfimum_from_wave44Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor43 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor44 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1396,6 +1396,17 @@ fields are gone, everything else survives).
   reduced to the concrete singular fraction `p/p²` (not implied by the stored
   `GCDExitBound`); `cutoff` is exactly `1 ≤ scale` under `y = exp scale`.
   The reduced six-field `Wave40KillData` builds the Wave-40 block.
+
+
+### Wave 44: the kill data reduced
+
+`RandomizedPaperEndpointWave44` replaces the six Wave-43 kill-law fields by the
+reduced bundle: `scalarM`/`scalarCover` are derived from the factorial scalar,
+`success_ge_killed` from `fullKill`, `noFactorData` from `noFac`/`noFac_eq`/
+`bad_le_noFac`, and `gcdFail_eq` from the singular fraction. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave44Inputs`; the residual
+list removes `gcdFail_eq`, `noFactorData`, `scalarM`, `success_ge_killed`,
+`scalarCover` and adds the five explicit count data.
 
 ## What is not proved
 
