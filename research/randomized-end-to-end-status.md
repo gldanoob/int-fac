@@ -1428,6 +1428,14 @@ the residual list is the Wave-44 list with `cZ_pos` replaced by the genuine
 `cheb` (`wave45RemainingFieldNames_eq_wave44_replace`). The canonical-count
 variant is no longer on the headline path.
 
+
+- `RandomizedL30ParityQuarter` reduces `CentralOddHalfParity (1/4)` to the exact
+  smooth-count comparison (`#smooth(C₀) ≤ 4·#odd-smooth(C₁)`, equivalently
+  `2Q ≤ H` plus `D ≤ H`), and proves the natural all-smooth candidate **false**
+  at `p = 19` (`C₀=[320,361]`, `H=21`, `Q=11`, odd-half `10 < 10.5`). So
+  `θ = 1/4` is not universal in the all-smooth regime; the paper parity remains
+  a genuine sparse-cutoff equidistribution input.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
