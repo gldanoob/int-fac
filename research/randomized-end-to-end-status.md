@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave40.serialized_assembled_balancedEnvelopeInfimum_from_wave40Inputs`:
+`RandomizedPaperEndpointWave42.serialized_assembled_balancedEnvelopeInfimum_from_wave42Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor40 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor42 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1350,6 +1350,18 @@ the record.
   constants to the window lower bound given a sharp global upper; the available
   global lower `exp(-(1+ε)t) ≤ ρ(u)` is strictly weaker than the sharp
   normalization.
+
+
+### Wave 42: the combined best record
+
+`RandomizedPaperEndpointWave42` combines Wave 41 (`HasseSupport`), Wave 40
+(kill law/budget decomposition), Wave 39 canonical Cheb (`count = mainOf`,
+`cheb` derived, `cZ_pos` retained), Wave 35 factorization, Wave 37 fixed `β₀`,
+Wave 38 `rangeArithmetic`, Wave 31 Buchstab+parity L30, Wave 27 RH-only L21 and
+the GRH L18.4 certificate. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave42Inputs`; the residual
+list is 27 names, with the L34 block losing `count`/`cheb` and gaining only
+`cZ_pos` (net −1 field).
 
 ## What is not proved
 
