@@ -1408,6 +1408,16 @@ reduced bundle: `scalarM`/`scalarCover` are derived from the factorial scalar,
 list removes `gcdFail_eq`, `noFactorData`, `scalarM`, `success_ge_killed`,
 `scalarCover` and adds the five explicit count data.
 
+
+### Faithfulness caveat: canonical Cheb is weaker
+
+The Wave-42/43/44 records use `Wave39L34CanonicalInputs`, which pins
+`count = mainOf liX liBeta0` and makes `cheb` exactly `0 < C ∧ 0 < cZ`. That is
+a *weaker* record, not a proof of the effective Chebotarev estimate on the real
+cumulative count. The faithful endpoint remains Wave 41 (genuine `cheb`); a
+Wave-45 agent is combining the Wave-44 L27 reduction with the faithful Wave-41
+L34 so that the headline record again contains the genuine `cheb` field.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
