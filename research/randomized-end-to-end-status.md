@@ -1340,6 +1340,17 @@ the record.
   The error/degree log budgets are proved independent of the canonical choice
   (counterexamples with `F = exp 1000`).
 
+
+- `RandomizedL30WindowDyadic` proves the exact dyadic partition and pigeonhole,
+  then gives two honest negative results: a global cardinality lower bound does
+  not localize (a set of size `≈ p²/2` can lie below `p²/2`), and fixed
+  multiplication preserves relative width so no dyadic block can be scaled into
+  the thin top window. The residual is isolated exactly as
+  `WindowEquidistribution η θ` (top-window fraction `θ/√p`), equivalent up to
+  constants to the window lower bound given a sharp global upper; the available
+  global lower `exp(-(1+ε)t) ≤ ρ(u)` is strictly weaker than the sharp
+  normalization.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
