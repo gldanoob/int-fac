@@ -1377,6 +1377,17 @@ data from the weighted model. The endpoint is
 explicit residual names (more names, but strictly decomposed: the three opaque
 fields are gone, everything else survives).
 
+
+- `RandomizedL30WindowVariance` settles the second-moment route: the
+  mean-square indicator reduction is proved, but for an indicator it is
+  **vacuous** — any budget `δ < θ` is impossible (the empty window attains the
+  minimum `ρ²|S|`). The existing variance modules are estimates for the
+  randomized coefficient field, not for `globalSmoothOrders`. The exact
+  sufficient input is the count-level `WindowFrequencyClose` (equivalently
+  `WindowEquidistribution`) together with `GlobalSmoothLowerSharp`; the
+  available `exp(-(1+ε)t)` normalization is proved to be a factor
+  `exp(-(1+ε)t)/ρ(u) → 0` below the sharp one, so it cannot substitute.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
