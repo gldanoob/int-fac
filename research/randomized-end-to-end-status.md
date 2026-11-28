@@ -1388,6 +1388,15 @@ fields are gone, everything else survives).
   available `exp(-(1+ε)t)` normalization is proved to be a factor
   `exp(-(1+ε)t)/ρ(u) → 0` below the sharp one, so it cannot substitute.
 
+
+- `RandomizedL27KillData` reduces the L27 kill data: `scalarM`/`scalarCover`
+  are derived by taking the factorial `⌊w n⌋!` of the smooth-bound, and
+  `success_ge_killed` is exactly `FullKillMass`; `noFactorData` is decomposed
+  into `noFac`, the fraction identity and `p ≤ noFac`, and `gcdFail_eq` is
+  reduced to the concrete singular fraction `p/p²` (not implied by the stored
+  `GCDExitBound`); `cutoff` is exactly `1 ≤ scale` under `y = exp scale`.
+  The reduced six-field `Wave40KillData` builds the Wave-40 block.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
