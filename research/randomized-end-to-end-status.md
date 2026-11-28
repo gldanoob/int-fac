@@ -1447,6 +1447,16 @@ variant is no longer on the headline path.
   positive L20.4 loss), but they are genuine additional data, not epoch
   consequences.
 
+
+- `RandomizedL30SharpGlobalLower` proves the strongest global smooth lower the
+  existing bin/Stirling construction yields:
+  `(1/4) p² exp(-(1+δ) u log u) ≤ Ψ(p²,y)` for every `δ > 0`, and isolates the
+  exact frontier: `GlobalSmoothLowerSharp` is the `δ = 0` endpoint,
+  `globalSmoothLowerSharp_iff_delta_zero`. The construction's lower-order loss
+  is `O(u log log u)`, so it needs room `δ u log u`; no constant multiple of a
+  fixed-`δ` bound can be upgraded because `ρ/exp(-(1+δ)u log u) = exp(δ u log u)
+  → ∞`.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
