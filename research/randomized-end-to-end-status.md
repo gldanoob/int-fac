@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave42.serialized_assembled_balancedEnvelopeInfimum_from_wave42Inputs`:
+`RandomizedPaperEndpointWave43.serialized_assembled_balancedEnvelopeInfimum_from_wave43Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor42 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor43 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1362,6 +1362,20 @@ the GRH L18.4 certificate. The endpoint is
 `serialized_assembled_balancedEnvelopeInfimum_from_wave42Inputs`; the residual
 list is 27 names, with the L34 block losing `count`/`cheb` and gaining only
 `cZ_pos` (net −1 field).
+
+
+### Wave 43: L27 decomposed into its classical components
+
+`RandomizedPaperEndpointWave43` replaces the opaque L27 names
+`hurwitzClassNumber`, `siegelLower`, `waterhouseTrace` by their internal
+components: `hurwitz`, `L1`, `classInput : DirichletClassNumberInput`, the
+`L(1,χ)` lower data `l`, `l_one_lower`, `κ`, `θ`, `central_trace`,
+`waterhouse_model`, `orderCount_dominates_raw`, `fiber`, `p_ge_four`; the
+Siegel trace is derived from `classInput` + `l`, and the trace-class/deuring
+data from the weighted model. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave43Inputs` with 39
+explicit residual names (more names, but strictly decomposed: the three opaque
+fields are gone, everything else survives).
 
 ## What is not proved
 
