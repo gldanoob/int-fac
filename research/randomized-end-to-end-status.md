@@ -1841,6 +1841,15 @@ and proves:
   budget `kappa <= c0 (c/loglog) sqrt theta` is unsatisfiable for `kappa > 0`
   (`logLog_trace_budget_unsatisfiable`).
 
+**Ledger impact.** The L27 loss value is `J.loss = log2(cofactor) * splitFail`,
+which does not mention `κ`; `κ` enters only the cap proof (`DeuringSmoothOrderCount`,
+`CurveBudget`, `HurwitzClassLower`) that bounds `splitFail`. Absorbing the
+`1/log log` loss into `κ_eff n = κ(1 + log log(p n + 3))` therefore changes the
+cap to `exp((C + o(1)) scale)` with `log log = o(scale)`, not the loss value.
+The endpoint already concludes `mean ≤ exp((balancedEnvelopeInfimum + ε) scale)`
+for every `ε > 0`, so the headline constant does not need recomputation; only
+the `ε`-form of the L27 leaf cap changes.
+
 Hence `paper_logLog_input_insufficient_for_l27`: a faithful restatement would
 have to move the `1/log log` loss into the Deuring constant `kappa` itself,
 which changes the L27 loss/ledger. The current residual is not the paper's
