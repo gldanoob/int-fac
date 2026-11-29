@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave45Defined.serialized_assembled_balancedEnvelopeInfimum_from_wave45DefinedInputs`:
+`RandomizedPaperEndpointWave46.serialized_assembled_balancedEnvelopeInfimum_from_wave46Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor45Defined line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor46 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1530,6 +1530,16 @@ the tree's `Quadratic.classNumber_eq_of_discr_neg` /
   `siegelLower`; the block-level Wave-46 inputs are provided
   (`Wave46L27DefinedInputs`, `toWave45L27DefinedInputs`), and a Wave-46
   endpoint wrapper is being added so the 35-name list becomes the headline.
+
+
+### Wave 46: the fundamental-order residual removed
+
+`RandomizedPaperEndpointWave46` wraps the tree class-number discharge: the
+record carries `Wave46L27DefinedInputs`, whose class-number residuals are only
+`conductorProduct` and `siegelLower` (the maximal-order realization is the tree
+theorem). The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave46Inputs` with **35**
+residual names, explicitly excluding `fundamentalOrderRealization`.
 
 ## What is not proved
 
