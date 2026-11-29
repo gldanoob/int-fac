@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave45.serialized_assembled_balancedEnvelopeInfimum_from_wave45Inputs`:
+`RandomizedL27HurwitzDefined.serialized_assembled_balancedEnvelopeInfimum_from_wave45DefinedInputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor45 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor45Defined line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1466,6 +1466,19 @@ variant is no longer on the headline path.
   and explains why an ordinary sieve (which counts rough integers) is the wrong
   object; it has a non-vacuous witness at `p = 9`. The estimate itself remains
   the residual.
+
+
+### Wave 45-defined: the Hurwitz class number by its divisor sum
+
+`RandomizedL27HurwitzDefined` defines `hurwitzDefined` as the standard divisor
+sum over the unique fundamental presentation `D = D₀f²`, making
+`HurwitzOrderDecomposition` and `NonMaximalOrderConductorFormula`
+**definitional**. The six class-number fields
+(`hurwitz, L1, classInput, l, l_pos, l_one_lower`) are replaced by exactly
+three residuals: `fundamentalOrderRealization`, `conductorProduct`,
+`siegelLower`. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave45DefinedInputs`, with 36
+residual names; it is the strongest faithful endpoint.
 
 ## What is not proved
 
