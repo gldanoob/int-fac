@@ -6,7 +6,7 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedL27ClassNumberTree.serialized_assembled_balancedEnvelopeInfimum_from_wave46Inputs` (or `..._from_wave45DefinedInputs` via transport):
+`RandomizedPaperEndpointWave45Defined.serialized_assembled_balancedEnvelopeInfimum_from_wave45DefinedInputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
 its record `PaperResidualFor45Defined line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
@@ -1526,9 +1526,10 @@ the tree's `Quadratic.classNumber_eq_of_discr_neg` /
   `FundamentalOrderRealization treeClassNumber treeWeight treeL1`, hence the
   Dirichlet class-number formula `h(D) = (w/2π)√D L(1,χ_D)` from the tree
   theorem, not assumed;
-- the Wave-46 class-number block reduces to exactly `conductorProduct` and
-  `siegelLower`; the full residual list is 35 names (the
-  `fundamentalOrderRealization` entry is gone).
+- the class-number block reduces to exactly `conductorProduct` and
+  `siegelLower`; the block-level Wave-46 inputs are provided
+  (`Wave46L27DefinedInputs`, `toWave45L27DefinedInputs`), and a Wave-46
+  endpoint wrapper is being added so the 35-name list becomes the headline.
 
 ## What is not proved
 
