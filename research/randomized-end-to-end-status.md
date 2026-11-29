@@ -1810,6 +1810,17 @@ The comparison exposed two faithfulness defects here:
    computation. `C4Inputs.work_le` is live, so the Wave-58 endpoint is
    satisfiable only in the formal sense, not for the honest epoch.
 
+
+- `RandomizedL30FailureDerived` constructs a concrete `FailureData`
+  unconditionally from the L30 split-bound data (`k = 1200`, `pTrial = 1/1024`,
+  explicit curve cap, H.3 failure sequence `(1-pTrial)^R/2`), and builds a
+  Wave-66 record with `l30` derived. It also proves `failure_underdetermined`:
+  for every admissible `FailureData` the halved sequence is again admissible,
+  so the record cannot distinguish the paper's actual FAIL probability from an
+  arbitrary positive sequence below it. The exact missing identification is
+  `IsFailProbability` / `FaithfulFailureData`; Wave 66 removes the formal slot,
+  not the faithfulness gap.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
