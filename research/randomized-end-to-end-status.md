@@ -1457,6 +1457,16 @@ variant is no longer on the headline path.
   fixed-`δ` bound can be upgraded because `ρ/exp(-(1+δ)u log u) = exp(δ u log u)
   → ∞`.
 
+
+- `RandomizedL30WindowSieve` identifies the top window with a literal short
+  interval at height `p²` and isolates the exact missing estimate
+  `ShortIntervalSmoothLower η δ`: every interval of length `≥ η p^{3/2}` in the
+  top window contains at least `(1−δ)(b−a)ρ(u)` smooth integers. It proves the
+  reductions to `WindowSmoothLower`, the Buchstab sub-interval and full target,
+  and explains why an ordinary sieve (which counts rough integers) is the wrong
+  object; it has a non-vacuous witness at `p = 9`. The estimate itself remains
+  the residual.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
