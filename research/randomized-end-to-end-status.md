@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedL30DeadFields.serialized_assembled_balancedEnvelopeInfimum_from_wave52Inputs`:
+`RandomizedPaperEndpointWave55.serialized_assembled_balancedEnvelopeInfimum_from_wave55Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor52 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor55 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1673,6 +1673,16 @@ residual names, with `hbuchstab` and `hparity` gone.
   `logFactor_subexp`), so the fine-grained block is redundant for the loss
   caps (`loss_caps_of_parent`, `ratedLeafOfParent`). A Wave-55 agent is
   combining Waves 52 and 54 into a 32-field endpoint.
+
+
+### Wave 55: all audited dead fields removed
+
+`RandomizedPaperEndpointWave55` combines Wave 52 (L30 block is only
+`failure`) and Wave 54 (L27 block without `fiber`/`p_ge_four`). The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave55Inputs` with **32**
+residual names, with no `hbuchstab`, `hparity`, `short_interval`, `fiber`,
+`p_ge_four`, `factorization`, `zeroFree`, `zeroStrip`, or `stark`. The ledger
+agrees pointwise with the Wave-52/54 ledgers; the L27 loss stays genuine.
 
 ## What is not proved
 
