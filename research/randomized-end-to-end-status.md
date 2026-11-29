@@ -1664,6 +1664,16 @@ proves the loss/ledger are definitionally unchanged, and builds
 `serialized_assembled_balancedEnvelopeInfimum_from_wave52Inputs` has **34**
 residual names, with `hbuchstab` and `hparity` gone.
 
+
+- `RandomizedL27HurwitzDead` audits the L27 fields: `fiber` and `p_ge_four`
+  are **dead** (only feed `hasseWindowCurveTotal`, whose value is already the
+  parent `curve_total_le`); Wave 54 removes them, leaving 15 L27 fields. It
+  also proves the stronger fact that `L27_1SupportInputs` already stores the
+  caps (`deuring_count`, `curve_total_le`, `stage_one`, `curve_budget`,
+  `logFactor_subexp`), so the fine-grained block is redundant for the loss
+  caps (`loss_caps_of_parent`, `ratedLeafOfParent`). A Wave-55 agent is
+  combining Waves 52 and 54 into a 32-field endpoint.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
