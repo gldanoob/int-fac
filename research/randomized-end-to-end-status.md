@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave49.serialized_assembled_balancedEnvelopeInfimum_from_wave49Inputs`:
+`RandomizedL34NoZeroFree.serialized_assembled_balancedEnvelopeInfimum_from_wave50Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor49 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor50 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1609,6 +1609,26 @@ continued-zeta rebuild Wave 51).
   candidate families are provably too small; the gap to the true
   `p^{3/2}ρ(u)` is `p^{1/4−o(1)}`. This rules out the natural explicit
   constructions, leaving only the genuine short-interval density theorem.
+
+
+### Wave 50: faithful L34 restored by removing dead zero-free fields
+
+`RandomizedL34NoZeroFree` audits the L34 chain and proves the
+zero-free/strip/Stark/factorization fields are **dead**: the loss is literally
+`excessLoss actualMiss …`, `inert_lower` uses only `cheb.lower`, and
+`zeroFree`/`zeroStrip`/`stark.gap`/`factorization` are stored but never
+consumed. It defines `Wave50L34Inputs` without them, proves the L34 loss is
+exactly `actualMiss`, and builds `PaperResidualFor50 → FullyDischargedInputs`
+**directly** (not through any vacuous parent). The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave50Inputs`, with 36
+residual names and no `factorization`, `zeroFree`, `zeroStrip`, or `stark`.
+This removes the false raw-factorization defect from the headline path.
+
+`RandomizedL34ChebError` additionally proves the tree's bounded prime sum is
+qualitative and cannot yield a polylog or Lagarias–Odlyzko error; the exact
+effective input is `EffectiveCharacterSumBound`. `RandomizedL27OrderConductor`
+constructs the conductor order `ℤ+f𝓞_K`, defines its Picard number, and reduces
+the order-conductor formula to the order-zeta analytic class-number formula.
 
 ## What is not proved
 
