@@ -1784,6 +1784,32 @@ remain derived. Wave 57 (28 names) and Wave 58 differ by this decomposition.
   `noExceptionalLOneSequence_of_zeroTransfer` show it would discharge the Siegel
   target. No Page repulsion is present in the tree.
 
+
+## Check of paper-t3 (29 November 2026)
+
+`research/paper-t3-check.md` checks the current
+`rigorous-factoring/paper-t3/paper.pdf` (release 2.0.3, headline
+`L_N[1/3, 1.9431417]`). Arithmetic checks of the r41--r44 ledger pass.
+The paper is a *different* conditional result and says its Lean artifact is
+only an r09 ledger plus an interface with eleven hypotheses, "not yet a formal
+proof of the running time". It is not the `1.9839824...` theorem of this
+branch.
+
+The comparison exposed two faithfulness defects here:
+
+1. `SiegelLowerResidual` demands a fixed positive constant
+   `l <= L(1, chi_D)` on every Frobenius discriminant. The paper only uses
+   `L(1, chi) >> 1/log log |D|` under GRH. `RandomizedL27SiegelElementary`
+   proves the residual is exactly equivalent to
+   `c sqrt(D) <= h(D)/w(D)`, so the uniform constant is strictly stronger than
+   the paper's input and is not implied by GRH.
+2. `RandomizedC4Satisfiable` proves the canonical repaired root-search epoch
+   has `mean pubWork = phi(n)`, refutes `C4Inputs canonicalEpoch C` for every
+   `C` (and `HardEpochAsymptoticBound`), and shows C4 is satisfiable only by
+   renormalizing the charged work by `phi(n)`, which decouples work from the
+   computation. `C4Inputs.work_le` is live, so the Wave-58 endpoint is
+   satisfiable only in the formal sense, not for the honest epoch.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
