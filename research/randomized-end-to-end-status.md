@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave46.serialized_assembled_balancedEnvelopeInfimum_from_wave46Inputs`:
+`RandomizedL27ConductorTree.serialized_assembled_balancedEnvelopeInfimum_from_wave47Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor46 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor47 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1540,6 +1540,22 @@ record carries `Wave46L27DefinedInputs`, whose class-number residuals are only
 theorem). The endpoint is
 `serialized_assembled_balancedEnvelopeInfimum_from_wave46Inputs` with **35**
 residual names, explicitly excluding `fundamentalOrderRealization`.
+
+
+### Wave 47: the Wave-46 class-number bundle was empty
+
+`RandomizedL27ConductorTree` proves that the tree class number is the
+maximal-order `h(D₀)`, invariant under `D ↦ D f²`, so the conductor product as
+stated in Wave 46 is **false** at order discriminants:
+`treeConductorProduct_eq_inv`, `treeConductorProductGeometric_false`,
+`treeConductorProductResidual_false`, `not_treeResiduals`. Hence the Wave-46
+record is vacuous (formally true, empty hypothesis). The fix is Wave 47: an
+honest order class number with the genuine non-maximal Euler product
+`OrderConductorEulerProduct` as the conductor residual. The class-number block
+is again exactly `conductorProduct` + `siegelLower`, now as true statements,
+and the endpoint is
+`RandomizedL27ConductorTree.serialized_assembled_balancedEnvelopeInfimum_from_wave47Inputs`
+(35 residual names).
 
 ## What is not proved
 
