@@ -6,7 +6,7 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedL27HurwitzDefined.serialized_assembled_balancedEnvelopeInfimum_from_wave45DefinedInputs`:
+`RandomizedL27ClassNumberTree.serialized_assembled_balancedEnvelopeInfimum_from_wave46Inputs` (or `..._from_wave45DefinedInputs` via transport):
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
 its record `PaperResidualFor45Defined line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
@@ -1508,6 +1508,27 @@ zero-free/explicit-Chebotarev-error theorem. Positive bridges proved:
   count. The tree has no effective/explicit Chebotarev error, so this is the
   exact remaining analytic input; density alone is proved insufficient
   (`treeChebotarev_not_imply_cheb`).
+
+
+### Wave 46: maximal-order realization discharged from the tree
+
+`RandomizedL27ClassNumberTree` discharges `FundamentalOrderRealization` using
+the tree's `Quadratic.classNumber_eq_of_discr_neg` /
+`dedekindZeta_eq_mul` / `LFunction_kronecker_one`:
+
+- proves the `Algebra.IsQuadraticExtension` instance for
+  `ImaginaryQuadraticField D`;
+- defines `treeL1 D = (L(1, kronecker K_D)).re` and proves
+  `DedekindZetaResidueIsQuadraticL treeL1` (including the Kronecker-character
+  comparison across fields with the same discriminant, via Dirichlet's
+  theorem);
+- defines `treeClassNumber`/`treeWeight` and proves
+  `FundamentalOrderRealization treeClassNumber treeWeight treeL1`, hence the
+  Dirichlet class-number formula `h(D) = (w/2π)√D L(1,χ_D)` from the tree
+  theorem, not assumed;
+- the Wave-46 class-number block reduces to exactly `conductorProduct` and
+  `siegelLower`; the full residual list is 35 names (the
+  `fundamentalOrderRealization` entry is gone).
 
 ## What is not proved
 
