@@ -1684,6 +1684,19 @@ residual names, with no `hbuchstab`, `hparity`, `short_interval`, `fiber`,
 `p_ge_four`, `factorization`, `zeroFree`, `zeroStrip`, or `stark`. The ledger
 agrees pointwise with the Wave-52/54 ledgers; the L27 loss stays genuine.
 
+
+- `RandomizedL34ZeroFreeError` inspects the tree's Landau zero-free
+  development: the criterion consumes an unproved `RpowWindowHyp` and gives
+  only fixed-width zero-freeness for a fixed finite character family. The exact
+  obstruction is proved: a fixed half-plane `θ` implies the classical region
+  with constant `c` iff `θ ≤ 1 - c/log 2`
+  (`fixedHalfPlane_implies_classicalRegion_iff`), so no single `θ<1` gives a
+  uniform positive constant; an empty family satisfies the rpow hypothesis for
+  every `θ`. The smallest missing input is isolated as
+  `UniformExplicitZeroFreeRegion`, and `L34AnalyticInput` pairs it with the
+  separate Perron/partial-summation cumulative bound; neither alone implies
+  `EffectiveCharacterSumBound` for an arbitrary sequence.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
