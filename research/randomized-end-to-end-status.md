@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave57.serialized_assembled_balancedEnvelopeInfimum_from_wave57Inputs`:
+`RandomizedPaperEndpointWave58.serialized_assembled_balancedEnvelopeInfimum_from_wave58Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor57 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor58 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1757,6 +1757,18 @@ residual names: `cheb`, `degree_pos`, `degree_le_discLog`,
   torsion) and corrects the naive unit-index exact sequence (the kernel is the
   relative Picard group; a counterexample at ℚ(i), f=2 is noted). A Wave-58
   agent is replacing the Wave-57 `conductorProduct` by these two inputs.
+
+
+### Wave 58: conductor residual decomposed into OrderPic inputs
+
+`RandomizedPaperEndpointWave58` replaces the opaque `conductorProduct` by
+`orderPicSurjective` and `orderRelativePicIndex` (plus the tree class-number
+identifications), derives the OrderPic conductor relation, the Euler product,
+the class/weight positivity and the `ConductorProductResidual`, and rebuilds the
+L27 block. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave58Inputs` with **29**
+residual names; `conductorProduct` is absent, while `cheb` and the range facts
+remain derived. Wave 57 (28 names) and Wave 58 differ by this decomposition.
 
 ## What is not proved
 
