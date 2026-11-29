@@ -1719,6 +1719,19 @@ agrees pointwise with the Wave-52/54 ledgers; the L27 loss stays genuine.
   exact sequence. The analytic residue is now a group-theoretic order/Picard
   cardinality statement (with the converse and equivalence proved).
 
+
+- `RandomizedL34AbelianCheb` proves the L34 Chebotarev residual **under GRH for
+  the concrete quadratic conductor-3 case**: it identifies the tree's
+  Hecke/Dirichlet L-functions (`hecke_LFunction_eq_dirichlet`), shows continued
+  zeros lie on `Re=1/2` under `DirichletLZerosOnLine`, proves the cumulative
+  progression residual bound
+  `K(1+log(3qB))²√x`, absorbs it into the Lagarias–Odlyzko envelope with an
+  explicit constant, and derives `EffectiveCharacterSumBound` (`cZ=1/2`) and
+  `LeadingErrorBound (1/2)` for the actual arithmetic count with main term
+  `(1/2)π(x)`. The general abelian ray-class-group bridge remains documented;
+  the quadratic `q=3` `δ=1/2` instance used by L34 is fully proved from GRH.
+  A Wave-57 agent is specialising the record to derive `cheb` from this.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
