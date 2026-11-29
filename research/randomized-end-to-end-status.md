@@ -1557,6 +1557,16 @@ and the endpoint is
 `RandomizedL27ConductorTree.serialized_assembled_balancedEnvelopeInfimum_from_wave47Inputs`
 (35 residual names).
 
+
+- `RandomizedL34RangeChosen` chooses the paper parameters `K=1`, `C=1`,
+  `T = exp((log|Δ|)²)` and proves
+  `l34RangeArithmetic_iff_chosenRange`: the seven-atom range bundle becomes
+  exactly `degree_pos`, `degree_le_discLog`, `discLog_ge_exp_one`. These three
+  are proved independent of the remaining block (division by zero makes the
+  other degree-dependent fields non-implicative; `paperBeta0_ge_half` is
+  vacuous at `discLog = 0`). A Wave-49 agent is applying this to the honest
+  Wave-47 record.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
