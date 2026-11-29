@@ -1499,6 +1499,16 @@ zero-free/explicit-Chebotarev-error theorem. Positive bridges proved:
   error terms (`density_does_not_bound_L1`), and its Landau nonvanishing is
   pointwise, not uniform (`pointwise_insufficient`).
 
+
+- `RandomizedL34ChebotarevTree` connects the tree's unconditional Chebotarev
+  *Dirichlet density* to the L34 interface: the density gives exactly the
+  `1/2` main-term coefficient in the quadratic case, and
+  `ChebotarevResidualInput` is proved equivalent to positivity plus the genuine
+  cumulutive error estimate `LeadingErrorBound (1/2) …` on the arithmetic
+  count. The tree has no effective/explicit Chebotarev error, so this is the
+  exact remaining analytic input; density alone is proved insufficient
+  (`treeChebotarev_not_imply_cheb`).
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
