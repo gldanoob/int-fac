@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedPaperEndpointWave55.serialized_assembled_balancedEnvelopeInfimum_from_wave55Inputs`:
+`RandomizedPaperEndpointWave57.serialized_assembled_balancedEnvelopeInfimum_from_wave57Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor55 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor57 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1731,6 +1731,20 @@ agrees pointwise with the Wave-52/54 ledgers; the L27 loss stays genuine.
   `(1/2)π(x)`. The general abelian ray-class-group bridge remains documented;
   the quadratic `q=3` `δ=1/2` instance used by L34 is fully proved from GRH.
   A Wave-57 agent is specialising the record to derive `cheb` from this.
+
+
+### Wave 57: `cheb` and the range facts derived in the conductor-3 endpoint
+
+`RandomizedPaperEndpointWave57` specialises the L34 block to the concrete
+quadratic conductor-3 case: `degree = 2`, `discLog = 3`, `T = chosenT 3`,
+`count = quadraticProgressionCount wave57Cutoff`, main term `(1/2)π(x)`. It
+derives `cheb` (via the proved GRH quadratic residual and the
+Lagarias–Odlyzko monotonicity in the degree), derives the three range facts
+(`exp 1 < 3` etc.), and rebuilds the one-sided Chebotarev/probe chain at the
+extracted error constant. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave57Inputs` with **28**
+residual names: `cheb`, `degree_pos`, `degree_le_discLog`,
+`discLog_ge_exp_one` are gone.
 
 ## What is not proved
 
