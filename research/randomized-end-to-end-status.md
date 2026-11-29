@@ -1630,6 +1630,18 @@ effective input is `EffectiveCharacterSumBound`. `RandomizedL27OrderConductor`
 constructs the conductor order `ℤ+f𝓞_K`, defines its Picard number, and reduces
 the order-conductor formula to the order-zeta analytic class-number formula.
 
+
+- `RandomizedL34Continued` provides the faithful alternative L34 rebuild on
+  `GroundTheory.Global.continuedDedekindZeta`: the honest off-pole
+  factorization, the continued strip/half-plane inputs, the quadratic
+  factorization from the tree, and a GRH reduction giving the continued strip
+  for quadratic `K`. Its Wave-51 block replaces the false raw `factorization`
+  by `continuedFactorization` and reproduces the L34 loss/side lemmas
+  (`loss = actualMiss`). The endpoint
+  `serialized_assembled_balancedEnvelopeInfimum_from_wave51Inputs` is proved.
+  Wave 50 remains the headline because it removes the (dead) zero-free fields
+  entirely, while Wave 51 documents the faithful continued-zeta reconstruction.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
