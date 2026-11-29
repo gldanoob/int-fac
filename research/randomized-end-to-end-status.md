@@ -1746,6 +1746,18 @@ extracted error constant. The endpoint is
 residual names: `cheb`, `degree_pos`, `degree_le_discLog`,
 `discLog_ge_exp_one` are gone.
 
+
+- `RandomizedL27OrderPic` proves the honest exact-sequence cardinal decomposition
+  `#Pic(O_f) = #Pic(𝓞_K) · #(relative Picard)` (when the restriction is onto)
+  and reduces `OrderPicConductorRelation` to two inputs:
+  `OrderPicRestrictionSurjective` (onto) and
+  `OrderRelativePicIndexFormula`
+  `#Pic(𝓞_K/O_f) · [𝓞_K^×:O_f^×] = f·∏(1−χ(p)/p)`. It also proves the
+  imaginary-quadratic unit facts (`[O_K^×:O_f^×]·w(O_f)=w(O_K)`, all units
+  torsion) and corrects the naive unit-index exact sequence (the kernel is the
+  relative Picard group; a counterexample at ℚ(i), f=2 is noted). A Wave-58
+  agent is replacing the Wave-57 `conductorProduct` by these two inputs.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
