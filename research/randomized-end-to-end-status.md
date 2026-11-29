@@ -1480,6 +1480,25 @@ three residuals: `fundamentalOrderRealization`, `conductorProduct`,
 `serialized_assembled_balancedEnvelopeInfimum_from_wave45DefinedInputs`, with 36
 residual names; it is the strongest faithful endpoint.
 
+
+### Tree survey: class-number gains, Siegel gap confirmed
+
+`RandomizedL27SiegelTree` surveys the pinned `tree` analytic class-number
+package. It confirms there is **no** Siegel/Brauer–Siegel/Landau–Page/effective
+zero-free/explicit-Chebotarev-error theorem. Positive bridges proved:
+
+- `siegel_of_finite_support`: pointwise positivity plus *finite* Frobenius
+  support would give `SiegelLOneLower`; the support is infinite
+  (`frobeniusSupport_infinite`), isolating uniformity as the missing input.
+- `landauPage_iff_siegel_of_positive`: a value-level one-exception alternative
+  is equivalent to the residual under positivity.
+- `tree_quadratic_LOne_torsionLower`: the tree's quadratic class-number formula
+  gives the quantitative `L(1,χ) ≥ 2π/(w√|D|)` (polynomial loss), proved
+  insufficient for the constant target (`quadratic_sqrtModulus_insufficient`).
+- The tree's Chebotarev results are leading-term Dirichlet densities without
+  error terms (`density_does_not_bound_L1`), and its Landau nonvanishing is
+  pointwise, not uniform (`pointwise_insufficient`).
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
