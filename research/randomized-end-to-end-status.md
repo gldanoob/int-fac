@@ -1599,6 +1599,17 @@ scaffolding, not a meaningful endpoint, until the L34 block is rebuilt on
 removed. Two agents are doing exactly that (drop-unused-fields Wave 50, and
 continued-zeta rebuild Wave 51).
 
+
+- `RandomizedL30WindowConstruct` formalizes the explicit square construction
+  `q²` in the top window: the count is *exactly* the number of smooth roots in
+  `(√(p²−p^{3/2}/2), p]`, at most `p^{1/2}/2+1`. It proves the target is
+  eventually at least `p^{11/8}` (`u log u ≤ t_p/(1+ε) < (log p)/8`), so no
+  construction with `≤ p^{5/4}` elements can supply a positive multiple of it
+  (`not_target_of_card_le_five_quarters`). Thus the square and two-factor
+  candidate families are provably too small; the gap to the true
+  `p^{3/2}ρ(u)` is `p^{1/4−o(1)}`. This rules out the natural explicit
+  constructions, leaving only the genuine short-interval density theorem.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
