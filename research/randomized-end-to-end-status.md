@@ -1697,6 +1697,20 @@ agrees pointwise with the Wave-52/54 ledgers; the L27 loss stays genuine.
   separate Perron/partial-summation cumulative bound; neither alone implies
   `EffectiveCharacterSumBound` for an arbitrary sequence.
 
+
+- `RandomizedL27OrderZeta` proves the restricted order Euler product
+  `ζ_{O_f}(s) = ζ_K(s)·∏_{p|f}(1−χ(p)p^{-s})` for `Re s > 1` using the tree
+  factorization (the local cancellation at `p|f` is exact), including the
+  Kronecker character's quadrature/reality. It proves
+  `OrderConductorEulerProduct ↔ OrderZetaResidueInput`, where the latter is the
+  residue/continuation of the constructed order zeta at `s = 1` — the exact
+  remaining analytic class-number input for orders.
+- `RandomizedL19L20Dead` traces the L19/L20 certificates: the ledger only reads
+  the five leaf losses; the endpoint additionally reads the leaf `paper` bounds.
+  The certificate internals are proof support. Wave 56 replaces the bundles by
+  the live leaves (34 names), but this is a *weakening* (free leaf losses rather
+  than computed certificate losses), so Wave 55 remains the headline.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
