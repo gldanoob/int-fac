@@ -1642,6 +1642,15 @@ the order-conductor formula to the order-zeta analytic class-number formula.
   Wave 50 remains the headline because it removes the (dead) zero-free fields
   entirely, while Wave 51 documents the faithful continued-zeta reconstruction.
 
+
+- `RandomizedL34ChebDead` audits the Chebotarev field: `cheb` is **live** — its
+  lower half feeds `inertLower → probeMiss_le_ledger → loss_le_ledger →
+  ratedLeaf → endpoint`. Removing it would force a fresh inert-lower field, so
+  it stays. What is dead is only the upper half of the two-sided residual;
+  the field can be weakened to `ChebotarevLowerInput` (same field count,
+  strictly weaker content). The audit records the full dependency chain and
+  the exact minimal replacement.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
