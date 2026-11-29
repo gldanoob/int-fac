@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedL34NoZeroFree.serialized_assembled_balancedEnvelopeInfimum_from_wave50Inputs`:
+`RandomizedL30DeadFields.serialized_assembled_balancedEnvelopeInfimum_from_wave52Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor50 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor52 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1650,6 +1650,19 @@ the order-conductor formula to the order-zeta analytic class-number formula.
   the field can be weakened to `ChebotarevLowerInput` (same field count,
   strictly weaker content). The audit records the full dependency chain and
   the exact minimal replacement.
+
+
+### Wave 52: the L30 counting fields are dead
+
+`RandomizedL30DeadFields` traces the L30 path and proves only `FailureData` is
+live: `toSubexpLeaf` is `failure.toSubexpLeaf`, the ledger uses
+`l30.toWave26L30Inputs.toSubexpLeaf`, and the endpoint uses nothing else. The
+counts (`hbuchstab`, `hparity`, `short_interval`, growth/band constants) and
+the Cantor data are never read. Wave 52 keeps exactly `failure`, drops the rest,
+proves the loss/ledger are definitionally unchanged, and builds
+`PaperResidualFor52 → FullyDischargedInputs` directly. The endpoint
+`serialized_assembled_balancedEnvelopeInfimum_from_wave52Inputs` has **34**
+residual names, with `hbuchstab` and `hparity` gone.
 
 ## What is not proved
 
