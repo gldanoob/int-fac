@@ -1770,6 +1770,20 @@ L27 block. The endpoint is
 residual names; `conductorProduct` is absent, while `cheb` and the range facts
 remain derived. Wave 57 (28 names) and Wave 58 differ by this decomposition.
 
+
+- `RandomizedL27Page` extracts the tree's Landau dichotomy/nearest-exception
+  statements and proves they are **purely zero-location**: the dichotomy gives
+  either a zero-free ball with a nearby zero or a single isolated real zero,
+  with an existential radius and no conductor uniformity and no connection to
+  any `L`-value. It proves `zeroLocationShape_not_landauPage`,
+  `dichotomyZeroSet_no_uniform_value`, `no_uniform_value_of_scaleInvariant`, and
+  `zeroFreeAboveLocal_no_uniform_value`, so no zero-location property of this
+  shape yields a uniform value bound. The exact missing bridge is isolated as
+  `PageZeroToValueTransfer` (a uniform strip-to-value transfer), and
+  `landauPageAlternative_of_zeroTransfer` / `siegelLOneLower_of_zeroTransfer` /
+  `noExceptionalLOneSequence_of_zeroTransfer` show it would discharge the Siegel
+  target. No Page repulsion is present in the tree.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
