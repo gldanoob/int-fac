@@ -1711,6 +1711,14 @@ agrees pointwise with the Wave-52/54 ledgers; the L27 loss stays genuine.
   the live leaves (34 names), but this is a *weakening* (free leaf losses rather
   than computed certificate losses), so Wave 55 remains the headline.
 
+
+- `RandomizedL27OrderResidue` reduces `OrderZetaResidueInput` to the purely
+  algebraic `OrderPicConductorRelation`
+  `#Pic(O_f)·w(O_K) = #Pic(O_K)·w(O_f)·f·∏(1−χ(p)/p)`, using the order Picard
+  group, unit torsion, the `f=1` tree class-number formula, and the Picard
+  exact sequence. The analytic residue is now a group-theoretic order/Picard
+  cardinality statement (with the converse and equivalence proved).
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
