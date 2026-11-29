@@ -1821,6 +1821,31 @@ The comparison exposed two faithfulness defects here:
   `IsFailProbability` / `FaithfulFailureData`; Wave 66 removes the formal slot,
   not the faithfulness gap.
 
+
+### Siegel: the paper's log-log input is insufficient for the current L27
+
+`RandomizedL27SiegelLogLog` formalizes the paper's input
+
+`SiegelLogLogLower L1 := exists c > 0, forall D, c / log log(|D|+3) <= L1 D`
+
+and proves:
+
+- the uniform-constant residual implies it, strictly
+  (`logLogDecayModel` satisfies log-log but has no positive uniform bound);
+- every `L27HurwitzAssemblyInputs` (and every Wave-46 block) forces
+  `L1 D >= kappa / (classNumberFormulaConstant * sqrt theta) > 0` on all
+  Frobenius discriminants (`assembly_forces_siegelLOneLowerAt`);
+- replacing the constant `l` by a sequence `l D` does not help: the fixed
+  Hasse-scale constant `kappa` forces `kappa/(c0 sqrt theta) <= l D`
+  (`pointwise_budget_forces_uniform_sequence`), and the trace-level log-log
+  budget `kappa <= c0 (c/loglog) sqrt theta` is unsatisfiable for `kappa > 0`
+  (`logLog_trace_budget_unsatisfiable`).
+
+Hence `paper_logLog_input_insufficient_for_l27`: a faithful restatement would
+have to move the `1/log log` loss into the Deuring constant `kappa` itself,
+which changes the L27 loss/ledger. The current residual is not the paper's
+input, and the paper's input does not discharge it.
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
