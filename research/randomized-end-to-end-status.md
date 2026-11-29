@@ -6,9 +6,9 @@ proved. The short version: the conditional assembly is kernel-checked and is now
 composed with an explicit analytic-input ledger, a paper-assumption endpoint,
 and a chain of strengthened endpoints `Wave13`–`Wave25`. The strongest
 meaningful theorem is
-`RandomizedL27ConductorTree.serialized_assembled_balancedEnvelopeInfimum_from_wave47Inputs`:
+`RandomizedPaperEndpointWave49.serialized_assembled_balancedEnvelopeInfimum_from_wave49Inputs`:
 it quantifies over the actual epoch family `E`, uses `E` in the conclusion, and
-its record `PaperResidualFor47 line K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
+its record `PaperResidualFor49 K ι N χ (E s) D` contains the genuine `C1Inputs (E s)`,
 `C2Inputs (E s)`, concrete adapters and C5 data together with the reduced
 analytic leaves. The earlier `Wave18`/`Wave22` endpoints specialize to a
 placeholder epoch `Egood`, whose `C1Inputs` is *provably false*
@@ -1566,6 +1566,17 @@ and the endpoint is
   other degree-dependent fields non-implicative; `paperBeta0_ge_half` is
   vacuous at `discLog = 0`). A Wave-49 agent is applying this to the honest
   Wave-47 record.
+
+
+### Wave 49: chosen range on the honest class-number record
+
+`RandomizedPaperEndpointWave49` applies the chosen-parameter range reduction to
+the honest Wave-47 record (not the vacuous Wave-46): `K=1`, `C=1`,
+`T=exp((log|Δ|)²)`, and `rangeArithmetic` is replaced by the three explicit
+facts `degree_pos`, `degree_le_discLog`, `discLog_ge_exp_one`. The endpoint is
+`serialized_assembled_balancedEnvelopeInfimum_from_wave49Inputs` with **37**
+residual names; the ledger is unchanged (`loss_le` is `rfl`), and the L27 side
+keeps the genuine order-conductor block.
 
 ## What is not proved
 
