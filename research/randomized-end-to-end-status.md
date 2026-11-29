@@ -1578,6 +1578,27 @@ facts `degree_pos`, `degree_le_discLog`, `discLog_ge_exp_one`. The endpoint is
 residual names; the ledger is unchanged (`loss_le` is `rfl`), and the L27 side
 keeps the genuine order-conductor block.
 
+
+### CRITICAL: the L34 zero-free chain uses the wrong zeta object
+
+`RandomizedL34FactorizationQuadratic` proves `DedekindZetaFactorsIntoDirichletOffPole`
+is **false for every number field**: Mathlib's `NumberField.dedekindZeta` is an
+`LSeries`, hence `0` whenever the defining series is not absolutely summable
+(e.g. at `s = 0`, and throughout the critical strip), while the Dirichlet
+product is nonzero there. Consequently:
+
+- every record containing `factorization` (Wave 35 onward) is **vacuous**;
+- `DedekindZetaStripInput`/`DedekindZetaHalfPlane` stated on `dedekindZeta` are
+  also degenerate/false in the strip;
+- the faithful object is the tree's `continuedDedekindZeta`, for which the
+  quadratic factorization `ζ_K = ζ·L(κ)` is available.
+
+The current headline (Wave 49) must therefore be regarded as conditional
+scaffolding, not a meaningful endpoint, until the L34 block is rebuilt on
+`continuedDedekindZeta` or the unused zero-free/factorization fields are
+removed. Two agents are doing exactly that (drop-unused-fields Wave 50, and
+continued-zeta rebuild Wave 51).
+
 ## What is not proved
 
 1. **The concrete epoch's analytic content.** Waves 2-5 supply the
