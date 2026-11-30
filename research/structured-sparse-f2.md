@@ -386,21 +386,22 @@ constant, not in `ω_s`.
 
 ### 3.3 Why the huge kernel does not help
 
-The NFS matrix has nullity `εn = Θ(n)` (M4). One might hope that a large
-kernel makes a dependency easy to find. It does not, for two reasons.
+The NFS matrix has left nullity `εn = Θ(n)` (M4). One might hope that a large
+left kernel makes a dependency easy to find. It does not, for two reasons.
 
-- **Krylov length.** Block Wiedemann with block size `b` computes `b` kernel
-  vectors in about `n/b` block steps; each block step costs `b` matvecs, so
-  the total is `n` matvecs regardless of `b`. To span a kernel of dimension
-  `εn`, one needs `b = Θ(n)`, and then the lingen step costs at least
-  `n^{ω-1}·n = n^{ω}` or `n²`; the matvec stage is still `n²`.
-- **Random kernel.** Under (M4) the kernel is a random subspace of dimension
-  `εn`. A random nonzero vector in it has Hamming weight `Θ(n)` (the
-  Gilbert–Varshamov bound for a random code of positive rate). There is no
-  sparse dependency to find by combinatorial search. The dependency is as
-  dense as a generic kernel vector.
+- **Krylov length.** Block Wiedemann with block size `b` can compute `b`
+  left-kernel vectors in about `n/b` block steps; each block step costs `b`
+  matvecs, so the total is `n` matvecs regardless of `b`. To get a basis of
+  the whole left kernel one needs `b = Θ(n)`, and then the lingen step costs
+  `n^{ω-1}·n = n^{ω}` or `n²`; but even for one vector the matvec stage is
+  `n²`.
+- **Random left kernel.** Under (M4) the left kernel is a random subspace of
+  dimension `εn`. A random nonzero vector in it has Hamming weight `Θ(n)`
+  (the Gilbert–Varshamov bound for a random code of positive rate). There is
+  no sparse dependency to find by combinatorial search. The dependency is as
+  dense as a generic left-kernel vector.
 
-So the large nullity is a *rank* statement, not an algorithmic shortcut.
+So the large left nullity is a *rank* statement, not an algorithmic shortcut.
 
 ### 3.4 Lower bounds in the matvec model
 
@@ -574,9 +575,12 @@ for block size `c`. In NFS the number of dense sign/character columns is
 
 ## 5. The fan/block structure: the one exact structure, and why it fails
 
-This is the part specific to MNFS. The fan gives `k` algebraic blocks coupled
-by a shared rational block. Does eliminating the blocks give a sub-quadratic
-solver?
+This is the part specific to MNFS, and it closes the "block-aware solver"
+hypothesis left open in `sparse-la-lever.md` §2.3. The fan gives `k`
+algebraic blocks coupled by a shared rational block. Does eliminating the
+blocks give a sub-quadratic solver? The answer is no: the blocks are cheap,
+but the shared border is a dense `L[β]`-dimensional system and restores the
+`2β` row.
 
 ### 5.1 The optimistic block-only count
 
