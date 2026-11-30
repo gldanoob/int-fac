@@ -1,25 +1,33 @@
 # Check of `rigorous-factoring/paper-t3/paper.pdf`
 
-Checked on 29 November 2026 against
-`https://github.com/sulmone/ai-research/blob/main/rigorous-factoring/paper-t3/paper.pdf`
-(blob `9f4da29c4f6f49db90f9ad91bb493e10ddb6c9ba`, 611222 bytes; source
-`paper.tex` blob `f9809c2c52c620047a16fa63e21062848c774f2a`; constants
-`constants.tex` blob `b9fb761cb05db3fa8be56be3895a2290011b5788`).
+Checked on 30 November 2026 against release 3.1.0
+(`https://github.com/sulmone/ai-research/commit/12a530d8c7af26aeb7a58b1ae88704defeadf433`,
+29 November 2026, 55 pages). The 3.1.0 source is
+`rigorous-factoring/paper-t3/paper.tex` (blob
+`38c5aa24933dcf6be796e6bc1b1969e578cdeaa6`; SHA-256
+`08de74e57f30c74f4701825c2f350b4bd80a285f5ee9fd71141783c1dd5d20f7`),
+`paper.pdf` SHA-256
+`c7dd8d3d0e71ac50a87dfcb1fa49627f955cdadae22d71425933d507d21a8f4a`.
+The earlier 2.0.3 check used blob `9f4da29c…`; the coefficient, premises and
+Lean code are unchanged in 3.1.0.
 
 ## 1. What the paper claims
 
 **Headline.** *Factoring every integer N ≥ 2 in expected randomized bit time
 L_N[1/3, 1.9431417] assuming RH, GRH for Dirichlet L-functions and the corrected
 KeyBreak estimates* (Diana Sulmone, Astra/GPT-6.2 Astra, 29 November 2026,
-release 2.0.3). The constant is `19431417 / 10^7 = 1.9431417` exactly.
+release 3.1.0). The constant is `19431417 / 10^7 = 1.9431417` exactly.
 
-**Theorem 1** (paper §4): under RH, Dirichlet GRH, the corrected KeyBreak
-estimates (A1–A2), the multitape refinement of §2, and supporting results S1
+**Theorem 1** (paper §4, release 3.1.0): under RH, Dirichlet GRH, the
+corrected KeyBreak estimates (A1–A2), and supporting results S1
 (Cureton–Thorner zero-free strip `Re s > 31/32`, claimed unconditionally in an
 unrefereed preprint) and S2 (Younis, under RH), there is a randomized multitape
 Turing machine that on every tape halts and outputs the complete factorization
 of `N`, with expected bit cost at most `exp((1.9431417 + o(1)) Λ(N))`, where
-`Λ(N) = (log N)^{1/3} (log log N)^{2/3}`.
+`Λ(N) = (log N)^{1/3} (log log N)^{2/3}`. As of 3.1.0 Theorem 1 no longer
+assumes the multitape refinement as a premise: Appendix B supplies a
+paper-level implementation of the r44 program on a fixed multitape machine
+within its ledger ("Theorem B.1", `thm:mtr44`).
 
 **Premises.** RH and Dirichlet GRH (cited to the `grh-lean` Lean project);
 corrected KeyBreak estimates G.2–G.55/H.1–H.32/E.1–E.27 with three errata and
@@ -36,13 +44,20 @@ No human referee. The headline is the r44 round, committee 3/3 on 29 November
 2026, with a recorded 2–1 Fable panel split and a fresh exact-rational
 recompute (`rb-r44-recompute`) of the binding margins. Estimate (6) carries
 every coefficient below 2.248; one red-team seat headed a FATAL finding on it
-while its own derivation reached the same bound.
+while its own derivation reached the same bound. Release 3.1.0 adds Appendix B
+(paper-level multitape implementation, 98 priced rows; the smallest headroom is
+the second residual timer at `1.943141616108376`) with review verdicts
+`REFINEMENT-PROVED-WITH-GAPS` and `AUDIT-PASS`; one AI proof job and one
+adversarial AI audit checked it, with no human review.
 
 **Lean status.** The paper does *not* formalize Theorem 1. Its Lean content is
-(i) the finite r09 ledger arithmetic (`leanledger`) and (ii) an *interface* for
+(i) the finite r09 ledger arithmetic (`leanledger`), (ii) an *interface* for
 the r09 reduction with eleven named analytic hypotheses H01–H11 (H01 is
-estimate (6), H02 the curve mass) plus the multitape refinement. Paper §29 says
-explicitly that this interface is "not yet a formal proof of the running time."
+estimate (6), H02 the curve mass), and (iii) an r44 interface with thirteen
+hypotheses. Both interfaces still take `MultitapeRefinement` as a hypothesis:
+the 3.1.0 release says explicitly "No Lean file changed" and "the gaps are in
+the Lean refinement only." Paper §29 says the r09 interface is "not yet a
+formal proof of the running time."
 
 ## 2. Arithmetic spot checks
 
@@ -134,15 +149,22 @@ Chebotarev input. The differences matter for faithfulness:
    reduces it exactly to the `δ = 0`, `η = 0` Dickman endpoint. Both projects
    therefore leave the same analytic input outside Lean.
 
-5. **Multitape refinement.** Paper-t3 assumes a multitape refinement of the
-   cost model; the repository models work through `pubWork`/`stageCosts` without
-   a machine refinement. Neither side has a formal refinement theorem.
+5. **Multitape refinement.** Release 3.1.0 closes this at paper level via
+   Appendix B: it prices all 98 r44 ledger rows, the searches, the sparse solve
+   and the timed r42/r22/r20 calls, with an audit recomputing every headroom.
+   The paper explicitly leaves the Lean refinement open: the r09 and r44
+   interfaces still assume `MultitapeRefinement`, and the review verdict is
+   `REFINEMENT-PROVED-WITH-GAPS`. The repository likewise models work through
+   `pubWork`/`stageCosts` without a machine refinement. So the *paper-level*
+   gap is now closed for r44, but neither project has a formal refinement.
 
 ## 4. Verdict
 
 - The paper is internally consistent in its arithmetic and clearly labels its
   AI-only review status, its unrefereed inputs, its main risk (6), and the fact
   that its Lean artifact is an interface, not a proof of the running time.
+  3.1.0 strengthens the paper-level theorem (no multitape premise) but does not
+  change the coefficient, the premises or the Lean code.
 - It is **not** the theorem formalized in this repository. The repository's
   `1.9839824…` endpoint is a separate conditional development; the paper's
   `1.9431417` is a different algorithm and remains a paper-level result.
@@ -150,9 +172,11 @@ Chebotarev input. The differences matter for faithfulness:
   (a) the uniform-constant `SiegelLowerResidual`, which is stronger than the
   paper's log-log input and is not a true statement under GRH; and
   (b) the `C4` residual, which the canonical concrete epoch provably fails at
-  every ceiling, with only a work-renormalized epoch satisfying it.
+  every ceiling. The `S0` audit shows this is a stage-role artifact: the
+  blueprint's `S0` is deterministic setup, while the repaired epoch charges it
+  the `φ(n)` root search. A root-sampled epoch with sampled work is the
+  faithful repair (`RandomizedConcreteRootSampledEpoch`).
 - Recommended repairs: replace `SiegelLowerResidual` by the paper's
-  `L(1,χ) ≫ 1/log log|D|` shape (and restate `kappa_le` accordingly); and either
-  repair the epoch's stage-cost model so the honest `S0` scan is charged at its
-  true subexponential cost, or explicitly restrict the endpoint to a costed
-  epoch and stop claiming the canonical one instantiates it.
+  `L(1,χ) ≫ 1/log log|D|` shape, absorbing the log-log loss into `κ` as the
+  L27 loglog rebuild does; and use the root-sampled epoch rather than the
+  canonical `φ(n)`-charged one.
