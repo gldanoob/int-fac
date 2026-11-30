@@ -19,8 +19,9 @@ is structural rather than a matter of constants:
   `Q` the shared rational block.
 - Eliminating the algebraic blocks is cheap in the exponent (`β+γ`, which is
   below `2β`), but it leaves a **dense rational Schur complement of dimension
-  `L[β]`**. Materialising it costs `L[2β]` memory and solving it costs
-  `L[2β]` (or more with the current dense exponent `ω_d > 2`). The border is
+  `L[β]`**. Materialising it costs `L[2β]` memory; solving it costs `L[3β]`
+  by dense elimination or `L[ω_dβ]` by fast dense MM, both above `L[2β]`
+  (and the current `ω_d>2` makes the latter worse than `2β`). The border is
   not optional: the algebraic equations alone do not give a square
   congruence.
 - Every other route sees a random-like **expander**: the incidence graph has
@@ -115,7 +116,7 @@ other rows stop being slack.
 Two consequences matter for the solver question.
 
 1. **The target is any `ω_s < 1.98723`, not `5/3`.** A hypothetical solver
-   with `ω_s = 1.99` already suffices for `<1.90`; `ω_s = 1.9` gives
+   with `ω_s = 1.98` already suffices for `<1.90`; `ω_s = 1.9` gives
    `1.8870`; `ω_s = 1.8` gives `1.8719`; `5/3` only buys the last `0.028`
    above the floor. The most useful result would be a tiny improvement over
    Wiedemann, not a `5/3` solver.
@@ -285,10 +286,10 @@ different fields are independent; the rational coordinates are shared.
 across `p`; algebraic columns in block `j` have the divisor distribution of
 `A_j`. The sign/character columns have degree `R`.
 
-**(M4) Rank.** `rank(M) = n - O(1)` and `nullity(M) = R-n+O(1) = εn+O(1)`.
-Equivalently, the left kernel of `M` (the space of relation dependencies) has
-dimension `εn`, and a random dependency yields a nontrivial square congruence
-with constant probability (H3).
+**(M4) Rank.** `rank(M) = n - O(1)`. The **left** kernel of `M` (the space of
+relation dependencies, `ker M^T`) has dimension `R-n+O(1) = εn+O(1)`. A
+random dependency yields a nontrivial square congruence with constant
+probability (H3).
 
 **(M5) Expansion.** The incidence graph has edge expansion `Ω(1)` on balanced
 sets, and treewidth `Θ(n)`.
@@ -506,18 +507,29 @@ separator smaller than `n^{0.6623}`; the `5/3` floor needs
 `\alpha \le 5/9 = 0.5556`. The NFS graph has `\alpha=1`, so the separator
 route is `n³` (or `n^{ω_d}`), worse than Wiedemann's `n²`. This also explains
 why a 3D mesh, with separator `n^{2/3}`, is only borderline `ω_s=2` and does
-not give a sub-quadratic solve. The NFS graph does not have such separators:
+not give a sub-quadratic solve. In this language, the `5/3` ledger floor is
+the value a hypothetical separator of size `n^{5/9}` would give; there is no
+reason for the NFS graph to have such a separator. The NFS graph does not have such separators:
 the rational block is a separator of size `n_R = L[β]` (a constant fraction
 of `n`), and the algebraic blocks are themselves random-like expanders with
 linear treewidth.
 
 The random-graph facts used here are standard: `G(n,p)` with `p = c/n`,
 `c>1`, has linear treewidth w.h.p.; random `d`-regular graphs with `d≥3` have
-linear treewidth w.h.p. (equivalently, linear tree-depth); both follow from
-constant edge expansion and the separator/treewidth equivalence. The NFS
-matrix is not exactly random regular, but its row degrees are
-`w = n^{o(1)}` and its column degrees are bounded below by the heavy tail;
-the same expansion argument applies under (M5).
+linear treewidth w.h.p. (the same random-graph results also give linear
+tree-depth); both follow from constant edge expansion and the
+separator/treewidth equivalence. The NFS matrix is not exactly random regular,
+but its row degrees are `w = n^{o(1)}` and its column degrees are bounded
+below by the heavy tail; the same expansion argument applies under (M5).
+
+In fact, the **rational block alone** already forces the bound. It is an
+`R × n_R` sparse random-like matrix with row degree `w_R = L[o(1)]` and
+`n_R = L[β]`; its average degree is `≈ w_R ≥ 3` for large `N`, so its
+incidence graph has linear treewidth `Ω(n_R) = Ω(n)`. Since it is an induced
+subgraph of `M`, `tw(M) = Ω(n)` even before the algebraic blocks are
+considered. This is the cleanest form of the fill obstruction: the fan's
+blocks cannot be the whole story, because the shared rational side is itself
+an expander.
 
 ### 4.3 Why the power-law column degrees do not help
 
@@ -529,9 +541,9 @@ it) is also not free: it is a dense constraint that couples all rows, and the
 remaining system has a dense row/column of length `R`.
 
 The low-degree columns are not an asset either: they are removed by
-filtering, and the 2-core that remains still has `Θ(n)` columns and `Θ(n)`
-rows, with average degree `n^{o(1)}`. Peeling singletons changes counts by at
-most `L[o(1)]` factors, not the exponent.
+filtering, and the 2-core that remains still has `L[β]` columns and `L[β]`
+rows, with average degree `n^{o(1)}`. Peeling singletons changes the exponent
+by at most `o(1)`, not by a constant.
 
 ### 4.4 Structured Gaussian elimination (SGE)
 
@@ -541,7 +553,7 @@ singletons, and low-weight columns, then performs a partial elimination that
 keeps a set of "heavy" columns to the end:
 
 \[
-M \;\longrightarrow\; \begin{pmatrix} U & V \\ 0 & S \end{pmatrix}, \tag{4.4}
+M \;\longrightarrow\; \begin{pmatrix} U & V \\ 0 & S \end{pmatrix}, \tag{4.5}
 \]
 
 where `U` is triangular and `S` is a smaller, denser Schur complement. The
@@ -599,8 +611,11 @@ The algebraic condition is block-diagonal: `v_j ∈ ker(A_j^T)`, a space of
 dimension
 
 \[
-d_j = R_j-n_{A,j} = (1+2\varepsilon)n_{A,j} = L[\gamma]. \tag{5.4}
+d_j = R_j-n_{A,j} = (1+2\varepsilon)n_{A,j} = L[\gamma], \tag{5.4}
 \]
+
+assuming the generic full-column-rank condition of (M4); a rank-deficient
+block only enlarges `d_j` and makes the border larger, not smaller.
 
 Choose a basis `V_j ∈ F_2^{R_j × d_j}` of `ker(A_j^T)` and write
 `v_j = V_j w_j` with `w_j ∈ F_2^{d_j}`. The rational conditions become
@@ -625,16 +640,23 @@ algebraic kernel). It is a dense `n_R × D` matrix with both dimensions
 `D - n_R = 2ε n_R = εn + O(1)` (using `n = 2n_R` and full row rank of `S`,
 which is the matrix form of (M4)).
 
-The density is not an artifact of the basis. For each `j`, the row space of
-`Q_j^T V_j` is the image of `ker(A_j^T)` under `Q_j^T`, a random subspace of
-`F_2^{n_R}` of dimension `d_j = L[γ]`. A random subspace of dimension `Θ(n_R)`
-has minimum distance `Θ(n_R)` (Gilbert–Varshamov), so every nonzero vector in
-it has weight `Θ(n_R)`; every basis is dense. The concatenation over `j` has
-full rank `n_R` and is a random-like dense matrix.
+The density is not an artifact of the basis. For each `j`, the column space
+of `Q_j^T V_j` is the image of `ker(A_j^T)` under `Q_j^T`, a random subspace
+of `F_2^{n_R}` of dimension `d_j = L[\gamma]`. Since `n_{A,j}=n_R/k`, the rate is
+`d_j/n_R \approx 1/k \to 0`; a random subspace of this low rate has minimum
+distance `\Theta(n_R)` by the Gilbert–Varshamov bound
+(`\delta = H_2^{-1}(1-1/k) \to 1/2`). Hence every nonzero vector in it has
+weight `\Theta(n_R)`, and every basis is dense. The concatenation over `j` has
+full rank `n_R` (the sum of the `k` random subspaces spans `F_2^{n_R}`;
+this is the matrix form of (M4)) and is a random-like dense matrix.
 
 Consequently:
 
 - **Materialising `S` costs `n_R·D = L[2β]` bits of memory and time.**
+- **Applying `S` implicitly does not help.** A matvec
+  `S w = \sum_j Q_j^T(V_j w_j)` costs `\sum_j R_j d_j = L[\beta+\gamma]`
+  (the dense `V_j w_j` product dominates), so Wiedemann on the implicit `S`
+  costs `n_R` matvecs, i.e. `L[2β+\gamma]` — worse than materialising it.
 - **Solving `S w = 0` costs at least `L[2β]`** in the ledger: dense Gaussian
   elimination is `L[3β]`; dense Wiedemann is also `L[3β]` ( `n_R` matvecs of
   an `n_R×n_R` dense matrix); fast dense MM is `L[ω_d β]`, and the current
@@ -652,13 +674,20 @@ at best, and `L[\max(2,\omega_d)\beta] \ge L[2\beta]` with current dense MM.
 It is never below the plain Wiedemann row `2β`. In fact, with the current
 `ω_d ≈ 2.37` it is `L[2.37β]`, *worse* than ignoring the block structure.
 
+This is a statement about the standard block-elimination route, not a lower
+bound against every possible block-aware algorithm. An algorithm that solved
+the implicit border system without materialising `S`, in time below `L[2β]`,
+would be a new sparse/dense kernel solver — precisely the missing object of
+§8.3, not a consequence of the fan structure.
+
 ### 5.3 Generating the kernel basis is not free either
 
 The estimate (5.2) charged one kernel vector per block. The border (5.5)
 needs a full basis of `ker(A_j^T)`, of dimension `d_j = L[γ]`. Block
 Wiedemann with block size `b = d_j` computes such a basis in one pass; the
 matvec work is still `L[2γ]` per block, but the linear-generator step costs
-at least `L[\omega\gamma]` (or `L[3\gamma]` with the quadratic generator).
+`L[\omega\gamma]` with the fast generator (or `L[3\gamma]` with the quadratic
+one).
 Summed over `k` blocks, that is
 
 \[
@@ -682,9 +711,11 @@ produce a product that is a square ideal but not a square element, and the
 square-root extraction of `plain-mnfs-algorithm.md` §7 fails.
 
 Nor can the border be made sparse by changing the basis: as argued in §5.2,
-the row space is a random `L[β]`-dimensional subspace, whose minimum distance
-is `Θ(n_R)`. There is no sparse basis, no low-rank factorisation, and no
-block-diagonalisation: `S` is a dense random-like matrix.
+each block `Q_j^T V_j` has a random column space of dimension `d_j` whose
+minimum distance is `Θ(n_R)`, so its columns are dense; concatenating the
+blocks gives a matrix with `Θ(n_R D)=Θ(n_R²)` nonzero entries. There is no
+sparse basis, no low-rank factorisation, and no block-diagonalisation: `S` is
+a dense random-like matrix.
 
 ### 5.5 What if one nevertheless charges `β+γ`?
 
@@ -699,7 +730,7 @@ a smaller constant at the new ones. The correct statement is the one in
 §5.2: the block route's true row is `2β`, so there is no new constant to
 quote.
 
-### 5.6 Recursion and fan-of-fans
+### 5.6 Recursion, fan-of-fans, and GNFS
 
 One might try to apply the same block decomposition inside each `A_j`. There
 is no fan inside a single number field: `A_j` is an ordinary smoothness
@@ -708,6 +739,13 @@ exponent `2γ`, not `γ+γ'` for some smaller `γ'`. A "fan of fans" would add
 more algebraic blocks but would not remove the rational border; the border
 size is fixed by `B_1`, and the ledger already optimises `B_1`. Recursion
 does not change (5.7).
+
+For **GNFS** the situation is the `k=1`, `η=0`, `γ=β` degeneration: there is
+no fan, `M=[Q|A]` is a single bordered block, and the "border" is the whole
+matrix. The same analysis gives Wiedemann `2β`; the MNFS-specific block
+structure is the only feature that could have helped, and it does not. This
+is consistent with the GNFS ledger of `sparse-la-lever.md`, where `ω_s<2`
+does not improve the constant even hypothetically.
 
 ---
 
@@ -727,12 +765,13 @@ The NFS matrix has no such representation. Its entries are
 M_{(a,b),p} = v_p(a-bm) \bmod 2, \tag{6.1}
 \]
 
-the parity of the valuation of a linear form at a prime. There is no shift
-`Z` for which `M - Z M Z^T` is low-rank; a random-like 0/1 matrix has
-displacement rank `Θ(n)` for any fixed shift w.h.p. The "structure" is
-arithmetic (the congruence `a ≡ bm mod p`), not algebraic displacement.
-No displacement generator of size `n^{1+o(1)}` is known, and the random-like
-model predicts none.
+the parity of the valuation of a linear form at a prime. There is no
+*structured* shift `Z` (Toeplitz, Hankel, Vandermonde, Cauchy, or a
+low-bandwidth reordering) for which `M - Z M Z^T` is low-rank; a random-like
+0/1 matrix has displacement rank `Θ(n)` for any fixed nontrivial shift w.h.p.
+The "structure" is arithmetic (the congruence `a ≡ bm mod p`), not algebraic
+displacement. No displacement generator of size `n^{1+o(1)}` is known, and
+the random-like model predicts none.
 
 ### 6.2 Tensor, convolution, and the fan identity
 
@@ -795,6 +834,14 @@ identity that manufactures a dependency without solving the linear system.
 If one existed, it would bypass the entire NFS linear-algebra stage, not
 improve its exponent.
 
+A useful way to say this: the arithmetic structure is in the **generation**
+of the matrix (which primes divide `a-bm`), not in a linear-algebraic
+representation of it. The sieve has already paid for the generation; what
+remains is a `0/1` matrix whose row and column labels happen to be algebraic.
+No operation on those labels — Legendre symbols, class-group characters,
+Frobenius, or a different ordering — is known to reduce the kernel computation
+below the generic sparse bounds. The labels are data, not a transform.
+
 ---
 
 ## 7. Recent sub-quadratic sparse linear algebra
@@ -830,14 +877,14 @@ structure, or for a different (online/query) model.
 | Statement | Status |
 |---|---|
 | Wiedemann finds a kernel vector in `O(n·nnz)=n^{2+o(1)}` time and `O(n+nnz)` memory over any field | proved, randomized (Wiedemann 1986) |
-| Block Wiedemann uses `(1+ε)n+O(1)` matvecs; block Lanczos has the same exponent | proved, randomized (Coppersmith 1994; Montgomery 1995; Kaltofen–Saunders 1991) |
+| Block Wiedemann uses `(1+\varepsilon_{\rm BW})n+O(1)` matvecs; block Lanczos has the same exponent | proved, randomized (Coppersmith 1994; Montgomery 1995; Kaltofen–Saunders 1991) |
 | The lingen step can be made sub-quadratic in `n` | proved (Thomé 2002; Giorgi–Jeannerod–Villard) |
 | Sparse Gaussian elimination has no sub-quadratic worst-case bound; fill can be `Θ(n²)` | proved/standard (Rose–Tarjan; Yannakakis) |
 | Nested dissection fill is `O(sn)` for separator `s`; `s=Θ(n)` gives `Θ(n²)` | proved (Lipton–Rose–Tarjan; Gilbert–Tarjan) |
 | Random `d`-regular graphs (`d≥3`) and `G(n,p)` with `p=c/n`, `c>1`, have linear treewidth w.h.p. | proved (random graph theory) |
 | An expander with treewidth `Θ(n)` has minimum fill `Ω(n²)` | proved (elimination-game argument of §4.1) |
 | The NFS ledger algebra and constants (1.2)–(1.4) | elementary, given the ledger model |
-| Wiedemann's `Θ(n)` matvec count is optimal in the black-box model | proved lower bounds for the matvec model (Krylov degree; recent one-sided bounds) |
+| `Ω(n)` matvecs are necessary for the generic minimal-polynomial problem; the same adversary argument applies to a generic one-dimensional kernel | proved for the minimal polynomial; standard adversary argument for the kernel case |
 
 ### 8.2 Heuristic
 
@@ -855,18 +902,23 @@ structure, or for a different (online/query) model.
 
 **The exact missing object (positive).**
 
-> **(S-NFS).** There is a randomized algorithm `A` and a constant
+> **(S-NFS-weak).** There is a randomized algorithm `A` and a constant
 > `ω_s < 1.9872302` such that, for every `N` and every MNFS matrix `M` from
-> the ensemble H-M (or for every `F_2` matrix with `n` columns,
-> `nnz = n^{1+o(1)}`, and the block structure (2.9)), `A` outputs a nonzero
-> `v` with `M^T v = 0` with probability at least `1-1/n`, in time
-> `n^{ω_s+o(1)}` bit operations and memory `n^{1+o(1)}` bits.
+> the ensemble H-M, `A` outputs a nonzero `v` with `M^T v = 0` with
+> probability at least `1-1/n`, in time `n^{ω_s+o(1)}` bit operations and
+> memory `n^{1+o(1)}` bits.
+>
+> **(S-NFS-strong).** The same, but for every `F_2` matrix with `n` columns
+> and `nnz = n^{1+o(1)}` (the block structure (2.9) is not assumed). This is
+> assumption (S) of `sparse-la-lever.md`, restricted to `ω_s < 1.9872302`.
 
-No such algorithm is known for any `ω_s < 2`, on NFS matrices or on general
-sparse matrices. Even `ω_s = 2-ε` for a fixed `ε>0` is open. A proof of
-(S-NFS) with `ω_s < 1.98723` would put MNFS below `1.90` in the ledger model;
-`ω_s = 5/3` would give the `1.8595` floor; anything below `5/3` would make
-the algebraic test row bind and the constant rise again (§1).
+No algorithm satisfying either version is known for any `ω_s < 2`, on NFS
+matrices or on general sparse matrices. Even `ω_s = 2-ε` for a fixed `ε>0` is
+open. A proof of either version with `ω_s < 1.98723` would put MNFS below
+`1.90` in the ledger model; `ω_s = 5/3` would give the `1.8595` floor;
+anything below `5/3` would make the algebraic test row bind and the constant
+rise again (§1). The weak version is the natural target; the strong version
+is what the source note states.
 
 **The exact missing object (negative).**
 
@@ -888,8 +940,10 @@ result. None is known.
 **What a structured solver would need.** A positive result could come from
 one of the following, none of which holds:
 
-1. **A small separator.** A balanced separator of size `n^{1-\delta}` in the
-   incidence graph. H-M says the minimum separator is `Θ(n)`; the rational
+1. **A small separator.** A balanced separator of size `n^{\alpha}` with
+   `\alpha < 2/3` (or `\alpha < 2/\omega_d \approx 0.844` with dense fast
+   MM), so that the nested-dissection work `n^{\max(1,3\alpha)}` is below
+   `n²`. H-M says the minimum separator is `Θ(n)` (`\alpha=1`); the rational
    border already has size `L[β] = Θ(n)`.
 2. **A low-displacement-rank or tensor representation.** A generator of size
    `n^{1+o(1)}` for `M` (or for the Schur complement `S`) that supports fast
@@ -934,9 +988,10 @@ structure of the NFS matrix alone.
 1. **The specific NFS/MNFS matrix does not give a known sub-quadratic `F_2`
    solver.** The only exact structure is the bordered block-diagonal form
    (2.9). Eliminating the algebraic blocks leaves a dense rational border of
-   dimension `L[β]`; the border costs `L[2β]` in memory and at least `L[2β]`
-   in time. This is the same exponent as plain Wiedemann, and with the current
-   dense MM exponent it is worse.
+   dimension `L[β]`; the border costs `L[2β]` in memory, and `L[3β]` by
+   elimination or `L[ω_dβ]` by fast dense MM, both `≥L[2β]`. This is the same
+   exponent as plain Wiedemann (or worse with the current `ω_d`), not a
+   sub-quadratic row.
 2. **Every other route sees a random-like expander.** Sparse elimination has
    `Θ(n²)` fill (heavy columns and linear treewidth); nested dissection has a
    `Θ(n)` separator; there is no band, no low displacement rank, and no
@@ -1003,9 +1058,9 @@ print("floor", (3125/486)**(1/3))       # 1.8595359724...
 The degree moments (2.7)–(2.8) are properties of the model, not of a
 particular matrix. For a numerical sanity check of the fill, build a random
 bipartite graph with `R=(1+ε)n` rows, assign rational column `p` degree
-`≈R/p`, and run a minimum-degree elimination; the fill grows like `n²`
-because the first few columns have degree `Θ(n)`. The `5/3` floor is checked
-by the `C_MNFS` function above.
+`≈R/p`, and run a minimum-degree elimination; the fill will grow like `n²`
+(the heavy columns, or the dense 2-core left after peeling, force it). The
+`5/3` floor is checked by the `C_MNFS` function above.
 
 ---
 
@@ -1038,9 +1093,10 @@ by the `C_MNFS` function above.
   algorithm”, *Numer. Math.* **50** (1986), 377–404.
 - M. Yannakakis, “Computing the minimum fill-in is NP-complete”,
   *SIAM J. Algebraic Discrete Methods* **2** (1981), 77–79.
-- C. S. Chandran and C. R. Subramanian, “Random graphs and treewidth” (and the
-  random-regular treewidth literature); see also C. Lee, J. Lee, and S. Oum,
-  “Rank-width of random graphs”, *J. Graph Theory* (2016).
+- C. S. Chandran and C. R. Subramanian, on the treewidth of random regular
+  graphs (2003), and the random-graph treewidth literature; see also C. Lee,
+  J. Lee, and S. Oum, “Rank-width of random graphs”, *J. Graph Theory*
+  (2016).
 - M. Henzinger, S. Krinninger, D. Nanongkai, and T. Saranurak, “Unifying and
   strengthening hardness for dynamic problems via the online matrix-vector
   multiplication conjecture”, *STOC 2015*.

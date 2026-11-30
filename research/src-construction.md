@@ -21,8 +21,9 @@ square), the root is forced to be a full-size residue, `|x_j| ≥ √(N-|a_j|)`,
 which puts it outside Coppersmith's `N^{1/2-ε}` window and makes the
 "choose `a`, solve for `x`" route Rabin-circular. Every search-based family we
 can construct has density `A/N` and costs `exp(Ω(x))` or at best `L[1/2,1]`;
-the only `α = 2/3` source is the NFS norm family, which is two-sided and does
-not literally produce individual square congruences. A unit-cost `(SRC)` with
+the only general-`N` `α = 2/3` source known to us is the NFS norm family, which
+is two-sided and does not literally produce individual square congruences. A
+unit-cost `(SRC)` with
 `α < 2/3` would give a *one-sided* ledger cost `exp(o(H))`, i.e. `L[1/3,0]` —
 strictly stronger than the `1.90` target. The missing ingredient is therefore
 not a smoothness theorem but a construction theorem. We prove the model-level
@@ -104,8 +105,9 @@ For every `α < 2/3`, `x^{α/2}ℓ^{1/2} = o(x^{1/3}ℓ^{2/3}) = o(H)`, so
 `C = exp(o(H))`, i.e. the `L[1/3]` coefficient is **0**. This is stronger
 than merely sub-`L[1/3]`.
 
-**Case B: `L_a = x^α ℓ^{1-α}` (natural reading).** Put `b = βH` with
-`H = x^{1/3}ℓ^{2/3}`. Then `u = (1/β)x^{α/2}ℓ^{α-1}`. For `α = 2/3`,
+**Case B: `L_a = x^α ℓ^{1-α}` (natural reading).** Take
+`b = β x^{α/2}ℓ^{1-α/2}` (for `α=2/3` this is `βH` with
+`H = x^{1/3}ℓ^{2/3}`). Then `u = (1/β)x^{α/2}ℓ^{-α/2}`. For `α = 2/3`,
 `u = (1/β)x^{1/3}ℓ^{-1/3}` and `log u ≈ ℓ/3`, so
 `u log u = (1/(3β))H`. The collection exponent is `(β+1/(3β))H`, the
 linear-algebra exponent is `2βH`; equating them gives `β = 1/√3` and
@@ -123,10 +125,11 @@ the `L[1/3,c]` normalization: at `α = 2/3` one gets `1.155` (one-sided) or
 smooth value `a_j` per relation and one free congruence `x_j² ≡ a_j`; there is
 no second smooth side. The two-sided `1.923` is the NFS ledger, where the
 rational value `a-bm` and the algebraic norm `Norm(a-bα)` must *both* be
-smooth. Thus a literal `(SRC)` at `α = 2/3` would already give `1.155 < 1.90`,
-and any `α < 2/3` would give coefficient `0`. The companion note's `0.6508`
-threshold is a conservative calibration to the two-sided constant; it is not
-the threshold for the one-sided source.
+smooth. Thus a literal `(SRC)` at `α = 2/3` would, *conditional on unit-cost
+construction*, already give `1.155 < 1.90`, and any `α < 2/3` would give
+coefficient `0`. The companion note's `0.6508` threshold is a conservative
+calibration to the two-sided constant; it is not the threshold for the
+one-sided source.
 
 ### 1.3 The load-bearing assumption
 
@@ -250,9 +253,10 @@ N^{1/3}/A.                                               (3.4)
 
 For `A = exp(x^α)` this deficit is `exp((1/3-o(1))x)`, enormous. Even with the
 most favorable bivariate formulation the determinant condition cannot be met,
-because the target vector has `x`-coordinate `N`, not `N^{1/4}`. This is the
-"lattice determinant" obstruction in its cleanest form: the lattice that
-encodes `(x,a)` has determinant scale `N`, while the target is at the
+because the target vector has `x`-coordinate `N`, not the `N^{1/2-ε}`
+square-root window (and certainly not the `N^{1/4}` factor-recovery window).
+This is the "lattice determinant" obstruction in its cleanest form: the lattice
+that encodes `(x,a)` has determinant scale `N`, while the target is at the
 Gaussian-heuristic boundary, not below it.
 
 ### 3.4 The `a`-first route is Rabin-circular
@@ -406,8 +410,9 @@ short intervals, which is related to the least quadratic residue and is open.
 
 As in Proposition 3.2, this is the modular square-root problem. Rabin's theorem
 makes it equivalent to factoring. A lattice cannot help because the root is not
-small: by Proposition 3.1 it is `≥√(N-A)`, which is `N^{1/2-o(1)}`, not
-`N^{1/4}`. **[proved]**
+small: by Proposition 3.1 it is `≥√(N-A) = N^{1/2-o(1)}`, outside the
+`N^{1/2-ε}` square-root window (and far outside the `N^{1/4}`
+factor-recovery window). **[proved]**
 
 ### 5.2 Univariate Coppersmith
 
@@ -437,11 +442,11 @@ fixes `k` and writes `x=round√(kN)+u`, the equation becomes
 
 which is a one-dimensional quadratic inequality in `u`; its solution set is an
 interval of length `≈A/√(kN)`. For each `k` the number of integer `u` is
-`≈A/√(kN)+1`, and the total over `k≤K` is `≈A√(K/N)+K`. This is the counting
+`≈A/√(kN)+1`, and the total over `k≤K` is `≈2A√(K/N)+K`. This is the counting
 behind (4.6). There is no lattice structure because the quadratic term `u²`
 is not linear; LLL/BKZ operate on linear forms. The "lattice" one can write
 down has determinant `N` and dimension 2, but the target is a curved strip of
-thickness `A/N`, not a short vector. **[elementary]**
+thickness `A/√(kN)`, not a short vector. **[elementary]**
 
 ### 5.5 Polynomial selection
 
@@ -489,17 +494,37 @@ identity but the near-square family of §4.2. ∎
 So "algebraic identities" cannot produce a nontrivial small `a`; they either
 produce a square identity (trivial) or reduce to the approximation problem.
 
+**Remark 5.2 (factorization circularity).** Suppose one constructs
+`f(X)=(X²-a)g(X)` with small `a` and a known root `m` of `f` modulo `N`.
+Then `(m²-a)g(m) ≡ 0 (mod N)`. If `g(m)` is a unit, `m²≡a`, which is `(SRC)`;
+if `g(m)` is not a unit, `gcd(g(m),N)` is a proper factor. But constructing
+such an `f` together with a root `m` for which `g(m)` is a unit requires
+either a root of `X²-a` (circular) or a root of `g` (which gives no small
+`a`). Factoring `f` over `Z` reveals the small quadratic factor `X²-a` but
+not its root modulo `N`. Thus polynomial factorization does not bypass the
+root problem. **[elementary]**
+
+**Remark 5.3 (low-height rational functions).** If `x=P(N)/Q(N)` with `P,Q`
+of small degree and height, then `x² ≡ P(N)² Q(N)^{-2} (mod N)`. The least
+residue is a small integer only if `Q(N)²` divides `P(N)²` as integers, in
+which case `x` reduces to a small rational and `a` is a square (trivial);
+otherwise the residue is generically of size `N`. Thus closed-form rational
+expressions in `N` cannot produce a nontrivial small `a`. Replacing the
+rational function by its floor or nearest integer is the near-square family of
+§4.2. **[elementary]**
+
 ---
 
 ## 6. The NFS norm family and the `2/3` floor
 
 ### 6.1 The two-sided norm trade-off
 
-This is the only known family that reaches `α = 2/3`. Let `f` be a degree-`d`
-polynomial with integer coefficients, height `H_f`, and a root `m` modulo `N`.
-Put `d = δD` and `m ≈ N^{1/d} = exp(DH/δ)`. For a relation `(a,b)` with
-`|a|,|b| ≤ B_box = exp(vH)`, the rational value and the algebraic norm are
-bounded by
+This is the only general-`N` family known to us that reaches `α = 2/3`. Let
+`f` be a degree-`d` polynomial with integer coefficients, height `H_f`, and a
+root `m` modulo `N`. Put `d = δD` and `m ≈ N^{1/d} = exp(DH/δ)`; take the
+base-`m` height `H_f=N^{1/d}` (LLL selection changes it by `o(1)` on the `DH`
+scale). For a relation `(a,b)` with `|a|,|b| ≤ B_box = exp(vH)`, the rational
+value and the algebraic norm are bounded by
 
 ```
 R = |a-bm|        ≲ N^{1/d} B_box = exp(DH/δ + vH),      (6.1)
@@ -530,21 +555,25 @@ does **not** change the `α = 2/3` value scale.
 ### 6.2 Why `α < 2/3` fails inside the family
 
 The following is a **[model]** no-go: the norm inequalities (6.1)–(6.2) are
-elementary, the smoothness loss is the standard Dickman heuristic.
+elementary, the smoothness loss is the standard Dickman heuristic, and the
+bounds are upper bounds that the model assumes are attained in the typical
+case. A family with systematically smaller norms is the SNFS special-form
+exception, which is not available for general `N`.
 
-Suppose both sides have value exponent at most `γDH` with `γ ≤ 1` (this is the
-`α ≤ 2/3` regime; the strong reading has `γ` even smaller). Then
-
-```
-1/δ + v/D ≤ γ,        (6.3)
-1/δ + δ v ≤ γ.        (6.4)
-```
-
-Inequality (6.4) is the binding one: `v ≤ (γ-1/δ)/δ`. The right side is
-maximized over `δ>0` at `δ=2/γ`, where it equals `γ²/4`. Therefore
+Let `γ_A` be the exponent of the *typical* algebraic value and `γ_R` the
+exponent of the rational value; the larger one controls the floor. The case
+`γ_A≤1` is the `α≤2/3` regime; the strong reading has `γ_A` even smaller. Then
 
 ```
-v ≤ γ²/4 ≤ 1/4,     so   V = exp(2vH) ≤ exp(H/2).        (6.5)
+1/δ + v/D ≤ γ_R,      (6.3)
+1/δ + δ v ≤ γ_A.      (6.4)
+```
+
+Inequality (6.4) is the binding one: `v ≤ (γ_A-1/δ)/δ`. The right side is
+maximized over `δ>0` at `δ=2/γ_A`, where it equals `γ_A²/4`. Therefore
+
+```
+2v ≤ γ_A²/2 ≤ 1/2,   so   V = exp(2vH) ≤ exp(γ_A²H/2) ≤ exp(H/2).   (6.5)
 ```
 
 The box volume is capped at `exp(H/2)`. On the other hand, the relation supply
@@ -554,20 +583,20 @@ requires
 V · ρ(u_R) ρ(u_A) ≥ B_fb = exp(bH).                      (6.6)
 ```
 
-For `γ ≤ 1` and large `D` (so `u_R,u_A≫1`), `u_R,u_A ≤ γD/b`, and
-`log u ≈ ℓ/3`, so each smoothness loss is at least `γH/(3b)`. Thus (6.6)
-requires
+For typical values of sizes `exp(γ_RDH)` and `exp(γ_ADH)` and large `D`
+(so `u_R,u_A≫1`), the Dickman losses are `≈ γ_RH/(3b)` and `≈ γ_AH/(3b)`.
+The rational loss only helps, so (6.6) requires at least
 
 ```
-2v ≥ b + 2γ/(3b) ≥ 2√(2γ/3)                             (6.7)
+2v ≥ b + γ_A/(3b) ≥ 2√(γ_A/3)                           (6.7)
 ```
 
-by AM–GM. But (6.5) gives `2v ≤ γ²/2`. The two inequalities are incompatible
-for every `γ ≤ 1`, because they would imply
-`γ²/2 ≥ 2√(2γ/3)`, i.e. `γ³ ≥ 32/3 > 1`. Contradiction. Hence `γ > 1`: the
-value exponent must exceed `DH`, i.e. `α > 2/3`, or `α = 2/3` with a constant
-larger than `1`. This is why the NFS optimum has algebraic exponent about
-`2.04DH` and constant `1.923`, not `1`.
+by AM–GM. But (6.5) gives `2v ≤ γ_A²/2`. The two inequalities are incompatible
+for every `γ_A≤1`, because they would imply
+`γ_A²/2 ≥ 2√(γ_A/3)`, i.e. `γ_A³ ≥ 16/3 > 1`. Contradiction. Hence
+`γ_A > 1`: the algebraic value exponent must exceed `DH`, i.e. `α > 2/3`, or
+`α = 2/3` with a constant larger than `1`. This is why the NFS optimum has
+algebraic exponent about `2.04DH` and constant `1.923`, not `1`.
 
 The inequality (6.7) is the quantitative content of the "`2/3` floor" inside
 the linear-form/norm family. It does not apply to a *single-sided* source,
@@ -654,15 +683,20 @@ A valid construction must supply, for every composite `N`:
 - **Diophantine:** a polynomial-time algorithm that finds `x` with
   `|x² mod N| ≤ exp(x^α)` for `α<2/3`, without factoring `N`.
 - **Polynomial roots:** a polynomial-time algorithm that finds a root of
-  `∏_{a≤A}(X²-a)` modulo `N` (or of a similar product of small quadratics)
-  without factoring `N`. The dichotomy of §2.2 shows that any root either
-  factors `N` or gives `(SRC)`.
+  `f(X)=∏_{a≤A}(X²-a)` modulo `N` (or of a similar product of small
+  quadratics) without factoring `N`. For such a root `m`, at each prime `p|N`
+  there is an index `i(p)` with `m²≡a_{i(p)} (mod p)`. If the indices agree
+  across all `p|N`, then `m²≡a_i (mod N)` for that `i`, which is `(SRC)`; if
+  they differ, some `gcd(m²-a_i,N)` is a proper factor. Thus any root either
+  factors `N` or gives `(SRC)`. This is the product-of-quadratics version of
+  the square-value dichotomy of §2.2.
 - **Norm source:** a new algebraic family whose *single* relation value has
   size below `exp(x^{2/3}ℓ^{1/3})` and which supplies enough smooth values,
   bypassing the two-sided NFS ledger.
-- **Lattice:** a new short-vector theorem that finds a vector of size
-  `N^{1/2-o(1)}` in a lattice of determinant `N`, below the Gaussian
-  heuristic; this would be a major Diophantine approximation result.
+- **Lattice:** a new short-vector theorem that finds the target vector of size
+  `N^{1/2-o(1)}` in the Coppersmith lattice despite the determinant deficit
+  (3.3), or a new lattice whose Gaussian heuristic is at least `N^{1/2}`; this
+  would be a major Diophantine approximation result.
 
 ### 8.3 Falsifiable checkpoints
 
@@ -695,7 +729,7 @@ impossibility theorem, and it is out of reach.
 | Bivariate `x²-a` condition fails by `N^{1/3}/A` | **proved**, within the standard construction | §3.3 |
 | Solving `x²≡a` for chosen `a` is Rabin-equivalent to factoring | **proved** | Prop. 3.2 |
 | Random `x` needs `≈N/A` trials per relation | **heuristic** (uniformity) | §4.1 |
-| Near-square values satisfy `|a_k|≤2√(kN)+1`; `R` relations need `A≥√(RN)` | **elementary**; counting heuristic | §4.2 |
+| Near-square values satisfy `|a_k|≤2√(kN)+1`; `R` relations need `A≳√(RN)` | **elementary**; counting heuristic | §4.2 |
 | CF/Pell values satisfy `|a|≤2√N`; best cost `L[1/2,1]` | **elementary + heuristic** | §4.3 |
 | Rational reconstruction reduces to the same density | **elementary** | §4.4 |
 | CRT/Hensel cannot control `x mod N` without factoring | **proved/elementary** | §5.6 |
@@ -775,19 +809,22 @@ for bits in (512, 1024):
               % (bits, alpha, bits/2, corr, bits/2))
 
 # model no-go: v <= gamma^2/4, so 2v <= gamma^2/2;
-# supply needs 2v >= b + 2 gamma/(3b) >= 2 sqrt(2 gamma/3).
-# These are incompatible for every gamma <= 1 since gamma^3 >= 32/3 is false.
+# supply needs 2v >= b + gamma/(3b) >= 2 sqrt(gamma/3).
+# These are incompatible for every gamma <= 1 since gamma^3 >= 16/3 is false.
 for gamma in (0.25, 0.5, 1.0):
     cap = gamma**2/2
-    need = 2*math.sqrt(2*gamma/3)
+    need = 2*math.sqrt(gamma/3)
     print("gamma=%.2f  box cap 2v<=%.4f  supply needs>=%.4f" %
           (gamma, cap, need))
 ```
 
 The output reproduces `1.922999427`, `1.901883612`, `1.154700538`, the
 one-sided `C/H` values (decreasing to `0` for `α<2/3`), the exponential
-near-square `K`, the Coppersmith `log2 root ≈ bits/2`, and the no-go inequality
-`2√(2/3)=1.633 > 1/2`.
+near-square `K`, the Coppersmith `log2 root ≈ bits/2`, and the no-go
+incompatibility `γ²/2 < 2√(γ/3)` for `γ≤1`. At `α=2/3` the tabulated
+`L[a,1]` values are about `1.12` at `x=10^{12}`, converging slowly to
+`2/√3=1.1547`; the `strong` values continue to decrease. The asymptotic
+constants quoted in §1 are the limits.
 
 ---
 
@@ -811,9 +848,9 @@ near-square `K`, the Coppersmith `log2 root ≈ bits/2`, and the no-go inequalit
   (1993), 169–180.
 - J. D. Lee and R. Venkatesan, *Rigorous analysis of a randomised number field
   sieve*, J. Number Theory 187 (2018), 92–159.
-- D. R. Heath-Brown, *The least quadratic non-residue*, and Burgess's bound
-  `p^{1/(4√e)+o(1)}`; the least-residue literature is the natural source of
-  lower bounds for `S_A`.
+- D. A. Burgess, *The distribution of quadratic residues and non-residues*,
+  Mathematika 4 (1957), 106–112; the least-residue literature is the natural
+  source of lower bounds for `S_A`.
 
 **Internal.**
 

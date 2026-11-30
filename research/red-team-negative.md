@@ -1,4 +1,4 @@
-# Red-teaming the negative results: the loopholes, the near misses, and the one survivor candidate
+# Red-teaming the negative results: the loopholes, the near misses, and the survivor candidates
 
 **Status.** New research note. It changes no existing file, ledger, Lean file or
 Makefile, and makes no claim of a new factoring bound. The target is a
@@ -15,20 +15,23 @@ wording suggests, and **one** place where it is not robust at all:
 
 | # | Loophole | Best value | Status |
 |---|---|---:|---|
-| **R1** | Same-field (shared-column) MNFS fan | $1.923$ at best | **dead**: the test cost cancels the fan gain; the column charge is what makes the distinct-field fan pay |
+| **R1** | Same-field (shared-column) MNFS fan | $1.5263$ at the SNFS-like point (unpaid ledger can be lower) | **main conditional survivor**: the height-$m$ fan would reproduce the SNFS constant; the Minkowski count forces height $e^{D/\delta H}$ and the height doubling returns the single-field $1.923$; the distinct-field column charge is cheaper ($1.9019$) |
 | **R2** | A1 third basis direction / genuine 3D norm | $1.817$ / $1.6799$ | **dead in the generic case**: Minkowski supply count $O(1)$; only a root of unity mod $N$ escapes, and that is special $N$ |
 | **R3** | Sparse linear-algebra exponent $\lambda<2$ | $1.9019\to1.90$ at $\lambda_*=1.98723$ | **model-relative, not robust**: a $0.64\%$ improvement in the sparse solve would cross $1.90$; no known algorithm achieves it |
 | **R4** | Auxiliary higher-genus (EGT) source, $Q=N^\delta$ | $1.886$–$1.900$ | **conditional survivor**: needs $(ATT)$ and $\kappa<1.0153$; $(ATT)$ is likely quadratic-residuosity-hard |
 | **R5** | Batch/factory per-target $1.6386$ | $1.639$ | **not per-input**: the uniform first-input total is $2.0069$; the batch total is $1.9052$ |
 
-The important structural finding is **R1**: the MNFS gain is not a "fan bonus"
-that any sharing device can reproduce. A fan whose members share a factor base
-has its yield gain exactly cancelled by the cost of testing the members. The
-MNFS gain exists only because the fan has **disjoint algebraic columns**, and
-the column charge $a+\eta$ is the price that buys the lower algebraic cutoff.
-Every sharing attempt (rational fan, same-field fan, class-group transport,
-same-field ideal bank) either cancels, is excluded by a lattice count, or
-stops at the single-field $1.923$ floor.
+The important structural finding is **R1**: the same-field fan's natural
+SNFS-like unpaid point is $1.5263$ (the full unpaid ledger can be driven lower,
+but only in a degenerate/vacuous regime with factor base $\to1$). The negative
+result is therefore not saved by a "test-cost cancellation"; it is saved by the
+**Minkowski supply count plus the height cost** of the family the fan would
+need. The distinct-field MNFS $1.9019$ is the best **constructible** fan: its
+column charge $a+\eta$ is the price of distinctness, and it is cheaper than the
+height doubling a same-field fan would need. The rational fan does cancel to
+$1.923$ (its gain is on the smaller, rational loss and the algebraic side
+remains); the same-field **algebraic** fan is the dangerous one, because it
+would make the algebraic side effectively free.
 
 ---
 
@@ -191,26 +194,63 @@ known special escape is a root of unity mod $N$. This is the precise open
 door: a constructible family of $e^{\eta H}$ elements of $K$ with the fixed
 root, height $M^{1+o(1)}$, and $d-1$ small conjugates would be a survivor.
 
-**Check (test cost).** Even if such a family existed, the same-field fan is
-**not** the MNFS fan. A fan whose members share the field $K$ has shared
-algebraic columns: $c=\max(r,\gamma)$, not $\max(r,\eta+\gamma)$. The yield
-gain is $e^{\eta H}$, but every rationally smooth point must test all
-$e^{\eta H}$ members, so the test row also gains $\eta$. Choosing the minimal
-fan size makes the test row $c+s_A$, and the cost is
+**Check (unpaid fan).** The same-field fan is **not** cancelled at $1.923$.
+A fan whose members share the field $K$ has shared algebraic columns:
+$c=\max(r,\gamma)$, not $\max(r,\eta+\gamma)$. The fan size $\eta$ can be
+chosen to satisfy the supply, and the cost is
 
 $$
-\max\{2\alpha,\,2c,\,c+s_A\},
+\max\{2\alpha,\,2c,\,\eta+2\alpha-s_R,\,c+s_A\}.
 $$
 
-which is the **single-field asymmetric** ledger of
-`coppersmith-mnfs-constant.md` §2.4, whose optimum is
-$(64/9)^{1/3}=1.922999$, not $1.9019$. A numerical check of the same-field
-model returns $1.9264$ (the optimizer sits slightly off the exact
-$\gamma=\beta$ point; the analytic optimum is $1.923$).
+At the optimum the test row binds and the minimizer of
+$\max\{2\alpha,2c,c+s_A\}$ at $\alpha=c=C/2$, $\gamma=c$ is
 
-So a same-field fan is at best the single-field constant. The MNFS gain
-requires **disjoint columns**, which is exactly what the distinct fields
-provide. This is the structural content of R1.
+$$
+C\ge\left(\frac{32}{9}\right)^{1/3}=1.526286\ldots,
+$$
+
+the **SNFS constant**. The same-field fan makes the algebraic side effectively
+free (an OR over many polynomials in one field), which is exactly the SNFS
+saving. The fan exponent at this point is $\eta=s_R=2/(3\delta C)=0.381\ldots$, a
+constant, and the height is $\asymp m$. If such a height-$m$ family existed,
+the constant would be $1.5263$ at this natural nondegenerate point. (The full
+unpaid ledger can be driven lower only by letting the factor base and box
+degenerate, $c,\alpha\to0$ with fan size $\to1$, which is not a relation
+source.) This is the **main conditional survivor**.
+
+**Check (height/count).** The $1.5263$ requires $e^{\eta H}$ elements of the
+same field $K$ with $\varphi(\theta)=m$ and height $\asymp m$. The Minkowski
+count above gives $e^{\eta H}/N\to0$ at that height. To have $e^{\eta H}$
+elements one needs height $e^{\eta'H}m$ with
+$\eta'\ge D/\delta$ (from $e^{\eta'd}/N\ge e^{\eta H}$), **independent of
+$\eta$**. The height loss then rises from $1/\delta$ to
+$1/\delta+\eta'/D\approx2/\delta$, a **constant doubling**. Substituting the
+doubled algebraic height into
+$\max\{2\alpha,2c,c+s_A\}$ at $\alpha=c=C/2$ gives
+$s_A=4/(3\delta C)+\delta/3$ and the condition
+$4/(3\delta C)+\delta/3\le C/2$, whose AM–GM minimum is
+
+$$
+C\ge\left(\frac{64}{9}\right)^{1/3}=1.922999\ldots,
+$$
+
+the **single-field** value. So the same-field fan's unpaid $1.5263$ is
+destroyed by the height doubling; the height-doubling model gives $1.923$. (The
+exact counted family is a supply heuristic; the true count may be more
+restrictive. The qualitative point is that the height-$m$ family is absent.)
+The distinct-field MNFS $1.9019$ is slightly better, and it is the best
+constructible fan.
+
+**Check (distinct-field comparison).** The distinct-field fan avoids the height
+doubling because each field has its own root $\theta_j$ of height $m$; its price
+is the column charge $e^{\eta+\gamma}$, which is **cheaper** than the height
+doubling. The optimization of that cheaper price is the MNFS $1.9019$. So the
+MNFS gain is the best **constructible** fan; the same-field fan's better
+unpaid value is unavailable.
+
+This is the precise content of R1. The load-bearing assumption is the
+same-field supply/height count, not a test-cost cancellation.
 
 ### 2.2 Probe: anisotropic widths, especially $g_c>g$
 
@@ -311,10 +351,14 @@ does not change the ranking.
 
 The only way a rational fan could help is if the rational forms had **disjoint
 factor bases**. $\mathbb Q$ has one prime base. A "rational fan" of forms
-$a-bm_i$ with distinct $m_i$ is a same-field fan in $\mathbb Q$; the columns
-are shared, the test cost grows, and the supply gain cancels (the same
-R1 mechanism). If the roots are distinct small roots of one polynomial,
-Lemma 2 of the memo forces height $\ge k/\delta$, and the constant rises to
+$a-bm_i$ with distinct $m_i$ is a same-field fan in $\mathbb Q$. Its gain is
+on the **smaller, rational loss**; the algebraic side remains, and the
+cancellation lemma gives the single-field $1.923$. This is **not** the
+dangerous same-field **algebraic** fan of R1: that fan would make the
+algebraic side effectively free and give the SNFS $1.5263$, but it is blocked
+by the same-field supply/height count. If the rational roots are distinct
+small roots of one polynomial, Lemma 2 of the memo forces height
+$\ge k/\delta$, and the constant rises to
 $2.19$ ($k=2$), $2.42$ ($k=3$). If the forms are a product (Reading C), the
 constant is $2.42$ at $k=2$. If they are separate pairs, the ledger is a
 maximum over rows. If they are lifts of the same root, the values differ by
@@ -374,10 +418,16 @@ Verdict: **the global optimum is the memo's optimum.**
 
 ### 5.2 Probe: the same-field fan (R1)
 
-Already treated in §2.1. The same-field fan's test cost cancels the yield
-gain; the cost is the single-field $1.923$. The MNFS gain is bought by
-**disjoint columns**. This is a robustness proof of the column charge
-$a+\eta$, not just a restatement: a fan that avoids the charge avoids the gain.
+Already treated in §2.1. The natural SNFS-like unpaid point is the constant
+$1.5263$, not the single-field $1.923$; the full unpaid ledger can be lower in
+a degenerate large-degree regime. This is the most dangerous loophole. The
+obstruction is the Minkowski supply/height count: a height-$m$ family of
+$e^{\eta H}$ elements of one field with the fixed root does not exist; a family
+tall enough to exist pays a height doubling ($1/\delta\to2/\delta$), which
+returns exactly the single-field $1.923$. The distinct-field MNFS $1.9019$ is
+the best **constructible** fan; the column charge $a+\eta$ is the price of
+distinctness, and it is cheaper than the height doubling. This is the precise
+robustness statement for the MNFS constant.
 
 ### 5.3 Probe: a constant shave of the losses
 
@@ -401,8 +451,9 @@ The thresholds for $1.90$ are
 The memo's list (Dickman/CEP, large primes, ECM, batch, multiple bounds) gives
 $\alpha=\beta=1$ at leading order, so none crosses. The only remaining
 constant shaves are **structural**: a smaller norm (SNFS, special form), a
-disjoint-column fan (the same-field fan, dead), or a class-group transport
-(conditional on (SPR)). The smoothness side cannot supply the $0.1935\%$.
+same-field fan with height $M$ (R1, conditional; unpaid $1.5263$), or a
+class-group transport (conditional on (SPR)). The smoothness side cannot
+supply the $0.1935\%$.
 
 Verdict: **robust for every relation-side technique**; the structural shaves
 are R2/R4.
@@ -506,7 +557,7 @@ Verdict: **robust**.
 
 ---
 
-## 7. `higher-genus-source.md`: the one conditional survivor
+## 7. `higher-genus-source.md`: the auxiliary EGT conditional survivor
 
 ### 7.1 Probe: attach an EGT curve with $\kappa\to1$
 
@@ -526,7 +577,9 @@ Verdict: **robust for attached groups.**
 
 ### 7.2 Probe: the auxiliary EGT route $Q=N^\delta$
 
-This is the only **concrete** sub-$1.90$ cost model in the repo. Take an
+This is the only **constructible-group** sub-$1.90$ cost model in the repo (the
+same-field fan of R1 has a lower unpaid value but no known height-$m$ family).
+Take an
 auxiliary genus-$g$ curve over a small $\mathbb F_q$ with $Q=q^g=N^\delta$,
 $g\approx(\delta\log N)^{2/3}$, $q\approx\exp((\delta\log N)^{1/3})$. The EGT
 constant in $N$ units is
@@ -657,7 +710,9 @@ fan gives $r=38=L^{o(1)}$, and the MNFS yield gain disappears. A real fan
 needs $e^{0.125H}$ fields, each with its own bank; the replication tax is
 $\eta=0.1250$, and the main-field discriminant $D^2H$ (vs the auxiliary
 $O(H)$) makes the bank cost model invalid. This is the R1 same-field issue in
-a different guise: the 38 levels share the field, so the fan gain cancels.
+a different guise: the 38 levels share the field, and a same-field fan large
+enough to matter needs the height-$e^{D/\delta H}$ family that does not exist;
+a counted family pays a height doubling and a $\Theta(D)$ test.
 
 Verdict: **robust**.
 
@@ -715,7 +770,7 @@ table's hidden assumption (R3).
 | `terminal-3d-form.md` | genuine 3D is 2.1165/2.2894; 6^{1/3} is non-norm | non-power basis with height $M$; anisotropic widths; non-norm square step; rank-3 lattice | 1.817/1.6799 | **dead generic**: Minkowski supply $O(1)$, root-of-unity escape special $N$; anisotropic optimum isotropic |
 | `terminal-4d-5d.md` | $(6k)^{1/3}$ increases with $k$; 2D optimal | thin top coefficient; enumeration cost | 2.621 ($r=4$), 2.884 ($r=5$) | **robust** |
 | `multiple-rational-sides.md` | rational fan cancels; distinct roots $\ge2.19$; product worse | disjoint rational bases; batch; rational+MNFS | 1.9019 (single side) | **robust**; $\mathbb Q$ has one base |
-| `coppersmith-mnfs-constant.md` | 1.9019 is the best | global optimization; same-field fan; constant shave; linalg exponent; different degrees | 1.9019; 1.90 at $\lambda=1.98723$ | **robust for relation-side techniques**; **model-relative in $\lambda$** |
+| `coppersmith-mnfs-constant.md` | 1.9019 is the best constructible fan | global optimization; same-field fan; constant shave; linalg exponent; different degrees | 1.9019; $\le1.5263$ same-field unpaid; 1.90 at $\lambda=1.98723$ | **robust given the same-field count**; **model-relative in $\lambda$**; **conditional survivor in the same-field fan** |
 | `ffs-transfer.md` | no transfer; $\theta<1$ density zero | sub-generic height; tower 1.526; characteristic | 1.526 special-form | **robust** for general $N$ |
 | `higher-genus-source.md` | no attached sub-1.90; EGT infimum 1.923 | auxiliary $Q=N^\delta$; fixed genus; Shimura | 1.886–1.900 auxiliary | **conditional survivor**: needs (ATT) and $\kappa<1.0153$ |
 | `input-distribution-faster.md` | no broad distribution sub-1.90 | positive-density fast path; self-reduction; per-input expected time | 1.923/1.9019 | **robust** for worst-case per-input |
@@ -747,25 +802,32 @@ The red team's conclusion is that a survivor must break one of the following
    QR, which is believed hard. A survivor here would be a major
    number-theoretic construction, not a parameter tweak.
 
-3. **A same-field fan with a free test (R1).** A family of $e^{\eta H}$
+3. **A same-field fan with height $M$ (R1).** A family of $e^{\eta H}$
    polynomials defining the **same** field $K$, with the common root
-   $m\bmod N$, height $M^{1+o(1)}$, and a batch test of the $e^{\eta H}$
-   members in $e^{o(\eta H)}$ time. The Minkowski supply count gives
-   $O(1)$ generic elements; the only known special family is roots of unity.
-   Moreover, even if the family existed, the shared-column fan's test cost
-   cancels the yield gain and the constant is at best the single-field
-   $1.923$; the **disjoint columns** are what make MNFS pay. So this route
-   needs both a new family and a new batch test; it is doubly blocked.
+   $m\bmod N$, height $M^{1+o(1)}$, and a test of the $e^{\eta H}$ members
+   cheap enough that the test row does not dominate. This is the **most
+   valuable** missing construction: the natural SNFS-like unpaid point is
+   $(32/9)^{1/3}=1.5263$, not $1.9019$, and the full unpaid ledger can be
+   lower in a degenerate large-degree regime. The Minkowski supply count gives
+   $O(1)$ generic height-$m$ elements; the only known special family is roots
+   of unity. To have $e^{\eta H}$ elements the height must be
+   $e^{D/\delta H}m$, which doubles the height loss ($1/\delta\to2/\delta$)
+   and returns the single-field $(64/9)^{1/3}=1.923$. A construction that
+   supplies $e^{\eta H}$ same-field elements at height $M^{1+o(1)}$ (or a
+   family whose height loss does not double) would be the survivor. It would
+   also make the A1 3D basis (R2) constructible, since the two are the same
+   conjugate-profile problem.
 
 4. **A 3D basis with height $M$ (R2).** A constructible 3D $\mathbb Q$-subspace
    of $K$ with norm-form height $M^{1+2H}$, rational evaluation $M$, and
    surjective evaluation mod $\ell$. The Minkowski count gives $O(1)$
-   generic supply; the only known escape is a root of unity $\zeta\in K$
-   with a nontrivial $\zeta\bmod N$, which is special $N$. A new special
-   family (e.g. a small element found by CVP with the required conjugate
-   profile) would be the survivor; it must also pass the square step.
-   Even then, the genuine 3D thin value is $2.1165>1.90$; only the A1
-   value $1.6799$ is sub-1.90, so the family must hit A1 exactly.
+   generic supply; the only known escape is a root of unity $\zeta\in K$ with
+   a nontrivial $\zeta\bmod N$, which is special $N$. A new special family
+   (e.g. a small element found by CVP with the required conjugate profile)
+   would be the survivor; it must also pass the square step. Even then, the
+   genuine 3D thin value is $2.1165>1.90$; only the A1 value $1.6799$ is
+   sub-$1.90$, so the family must hit A1 exactly. The same-field fan (item 3)
+   is the more valuable version of this problem: it would give $1.5263$.
 
 5. **A thin-box pointwise supply for the genuine 3D.** This would make
    $2.1165$ a theorem, but it is still above $1.90$; it does not help unless
@@ -873,8 +935,9 @@ $$
 | Step | Status | Where |
 |---|---|---|
 | MNFS global optimum $1.9018836$ | **[elementary given the ledger] + [heuristic]** | §5.1 |
-| same-field fan collapses to the single-field $1.923$ | **[elementary given the accounting]** | §2.1, §5.2 |
-| distinct-field column charge $a+\eta$ is forced | **[structural]** + **[heuristic]** (Minkowski supply) | §2.1, §5.2 |
+| same-field fan's natural SNFS-like point is $1.5263$ (the unpaid ledger can be lower) | **[elementary given the accounting]** | §2.1, §5.2 |
+| same-field fan's height-$m$ supply is $O(1)$; a counted family needs height $e^{D/\delta H}$ and its height doubling returns $1.923$ | **[heuristic/structural]** (volume/covolume count; special-family caveat) | §2.1 |
+| distinct-field column charge $a+\eta$ is the cheapest constructible price | **[structural]** + **[heuristic]** (Minkowski supply) | §2.1, §5.2 |
 | A1 third direction generic supply $O(1)$ | **[heuristic/structural]** (volume/covolume; not a theorem for thin boxes) | §2.1 |
 | root-of-unity escape needs $\zeta\bmod N$ | **[elementary]** | §2.1 |
 | genuine 3D thin/guarded $2.1165/2.2894$ | **[elementary given the Dickman accounting]** | §2.2 |
@@ -892,12 +955,13 @@ $$
 
 **Which assumption is essential.** For the terminal track it is the
 coefficient multiplier of the 3D norm (R2); for the relation track it is the
-**disjointness of the fan's algebraic columns** (R1) and the **sparse-solve
-exponent** (R3). The first is a structural fact about distinct number fields
-(with a Minkowski supply count and a root-of-unity exception); the second is
-a cost-model axiom with a $0.64\%$ margin. The ten negative results are
-robust for every **relation-side/smoothness/sharing** technique; they are
-**not** robust to a $0.64\%$ improvement in sparse linear algebra, and they
-are **conditional** on the missing (ATT) theorem for the auxiliary
-higher-genus source. Those are the two places a survivor could still come
-from.
+**same-field supply/height count** (R1) and the **sparse-solve exponent**
+(R3). The first is a structural fact about elements of one number field (with
+a Minkowski supply count and a root-of-unity exception); the second is a
+cost-model axiom with a $0.64\%$ margin. The ten negative results are robust
+for every **relation-side/smoothness/sharing** technique that is
+**constructible**; they are **not** robust to a $0.64\%$ improvement in sparse
+linear algebra, and they are **conditional** on the missing same-field fan
+(R1, unpaid $1.5263$) or the missing (ATT) theorem for the auxiliary
+higher-genus source (R4, $1.886$–$1.900$). Those are the places a survivor
+could still come from.
