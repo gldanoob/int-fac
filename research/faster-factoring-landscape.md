@@ -47,6 +47,21 @@ relation-collection algorithm, not a row tweak.
 4. Keep the batch/factory setting separate: `1.639` per further integer is
    amortized, not a per-input worst-case bound.
 
+## Newer candidates (this investigation)
+
+- **MNFS exact constant:** `((92+26√13)/27)^{1/3} = 1.9018836…`, from a split
+  cutoff `r=b`, per-field `a<b`, paid by `e^{ηH}` polynomials. The per-field
+  algebraic norm is unchanged; the fan is essential.
+- **Higher-dimensional terminal box:** with box dimension `r`, the accounting
+  gives `c ≥ (128(1+H)ρm²/(9r))^{1/3}`. Under the paper's norm growth
+  (`ρ=1`) and the `g ≥ 1` box guard, `r=2` gives `1.922999` and `r ≥ 3`
+  saturates at `6^{1/3} = 1.817121`. The unguarded `r=3` value `1.679895` uses
+  a thin box where the point count fails. The load-bearing assumption is that
+  the algebraic norm grows with the field degree, not the box dimension; the
+  existence of an explicit `r ≥ 3` terminal form is open.
+- **r44 retuned two-timer witness:** `1.94314031` (binding first lower
+  harvest), still above the r44 model exclusion `1.9431365`.
+
 ## Caveat
 
 All constants below `1.923` in the table except the proved `L[1/2]` methods
