@@ -18,19 +18,20 @@ existing note, ledger, Lean file, or Makefile target, and it commits nothing.
    "beat `1.90` for order finding" is the same open problem as "beat `1.90` for
    factoring", not a weaker target.
 3. **The often-quoted black-box bound `Omega(sqrt(ord))` is model-specific and
-   is routinely misquoted.** It is the birthday bound in the unstructured
-   orbit/period oracle model. It is *not* a generic-group element-order theorem:
-   Shoup's `Omega(sqrt(p))` is for discrete logarithm; the proved generic
-   unknown-order bound `Omega(|G|^{1/3})` is for the **group-order** problem
-   (Sutherland 2007; Hhan 2024); and Sutherland's element-order algorithms beat
+   is often quoted without its model.** It is the birthday bound in the
+   unstructured orbit/period oracle model. It is *not* a generic-group
+   element-order theorem: Shoup's `Omega(sqrt(p))` is for discrete logarithm;
+   the proved generic unknown-order bound `Omega(|G|^{1/3})` is for the
+   **group-order** problem (Sutherland 2007; Hhan 2024); and Sutherland's
+   element-order algorithms beat
    `sqrt(N)`, so the conjectured `Omega(sqrt(N))` element-order bound is false.
    None of these is an `L[1/3,c]` lower bound for factoring.
 4. **The AxiomMath ERH/theta-model result is an analytic nonvanishing theorem,
    not an order-finding algorithm.** It gives no `ord_N(a)`, no `phi(N)`, no
    `lambda(N)`, and no factoring witness. It does not change the black-box
-   bounds, and it does not change the best `L[1/3,c]` constant. At most it
-   derandomizes or makes effective reductions that already assume an order
-   multiple or `phi(N)`.
+   bounds, and it does not, by itself, change the best `L[1/3,c]` constant. At
+   most it derandomizes or makes effective reductions that already assume an
+   order multiple or `phi(N)`.
 5. **A `poly(log N)` classical order oracle would be enough**: it would put
    factoring in `BPP` and dequantize Shor. Weaker sufficient assumptions are a
    classical order-multiple oracle, a `phi(N)` or `lambda(N)` oracle, and a
@@ -51,9 +52,9 @@ L_N[1/3,c] = exp((c + o(1)) H).
 
 For reference, the single-field GNFS constant is `1.922999...` and the best
 published per-input general-`N` classical algorithm constant is `1.9018836...`
-(MNFS, heuristic). The target `1.90` is below both. The best proved general upper bound
-for factoring is still expected `L[1/2,1]` (Lenstra--Pomerance). Nothing in this
-note changes those numbers.
+(MNFS, heuristic). The target `1.90` is below both. The best proved general
+upper bound for factoring is still the unconditional expected `L[1/2,1]`
+(Lenstra--Pomerance). Nothing in this note changes those numbers.
 
 ### 1.1 Factoring reduces to order finding
 
@@ -111,9 +112,9 @@ leading `L[1/3,c]` constant. Therefore:
 
 > **Equivalence theorem (randomized polynomial-time).** Order finding and
 > integer factoring have the same achievable `L_N[1/3,c]` constants, up to
-> lower-order terms. A classical order-finding algorithm with `c < 1.90` yields a randomized
-> factoring algorithm with `c < 1.90`; conversely, a factoring algorithm with
-> `c < 1.90` yields an order-finding algorithm with `c < 1.90`.
+> lower-order terms. A classical order-finding algorithm with `c < 1.90` yields
+> a randomized factoring algorithm with `c < 1.90`; conversely, a factoring
+> algorithm with `c < 1.90` yields an order-finding algorithm with `c < 1.90`.
 
 The word "randomized" is needed only for the factoring-from-order direction.
 The order-from-factoring direction is deterministic given a correct factoring
@@ -204,7 +205,9 @@ Omega(|G|^{1/3})
 
 group operations (prime-order case, Theorem 4.1; the RSA-group case is his
 Theorem 4.2). That is a bound for recovering the group order, not a theorem about
-the element order `ord_N(a)`. Sutherland's element-order algorithms beat
+the element order `ord_N(a)`. For `(Z/NZ)^*`, the group-order problem is
+recovering `phi(N)`, which is equivalent to factoring; Shor's subroutine is the
+element-order problem `ord_N(a)`. Sutherland's element-order algorithms beat
 `sqrt(N)`, so no `Omega(sqrt(ord))` element-order theorem follows from these
 generic-group results.
 
@@ -222,13 +225,13 @@ is for the group-order problem.
 ### 2.3 What this does and does not settle
 
 The black-box and generic bounds are **restricted-model** lower bounds. They
-explain why a purely black-box dequantization of Shor is impossible, and why the
-known generic-group order algorithms are far above `L[1/3]`. They do **not** rule
-out an arithmetic algorithm that uses the binary representation of `Z_N`,
-smoothness, or number-field structure, and the generic group-order lower bound
-does not directly exclude a better generic element-order algorithm. In the
-standard binary RAM model, the strongest general lower bound for order finding
-or factoring remains `Omega(log N)`.
+explain why a purely black-box (oracle-only) dequantization of Shor is
+impossible, and why the known generic-group order algorithms are far above
+`L[1/3]`. They do **not** rule out an arithmetic algorithm that uses the binary
+representation of `Z_N`, smoothness, or number-field structure, and the generic
+group-order lower bound does not directly exclude a better generic element-order
+algorithm. In the standard binary RAM model, the strongest general lower bound
+for order finding or factoring remains `Omega(log N)`.
 
 There is no theorem of the form "order finding requires `L[1/3,c]` for some
 `c > 0`", and none of the form "no classical order-finding algorithm beats
@@ -240,8 +243,9 @@ There is no theorem of the form "order finding requires `L[1/3,c]` for some
 
 ### 3.1 What is known
 
-The known order-finding algorithms and their constants are inherited from
-factoring through §1:
+The order-finding algorithms that use factoring as a subroutine inherit its
+constants through §1; the direct black-box and generic algorithms are listed
+separately:
 
 | Method | Cost | Status |
 |---|---|---|
@@ -300,8 +304,8 @@ The honest one-sentence answer is:
 
 ### 4.1 What the AxiomMath repository proves
 
-The AxiomMath `erh-totally-real` repository is a Lean 4 formalization of the
-following statement:
+The AxiomMath `erh-totally-real` repository describes a Lean 4 formalization of
+the following statement:
 
 > The Dedekind zeta function of every totally real number field, and more
 > generally the L-function of every norm-composed Dirichlet character over a
@@ -411,7 +415,7 @@ or theorem is known.
 |---|---|---|---|
 | Classical `poly(log N)` order algorithm or oracle | factoring in `BPP`; full dequantization of Shor; cost `poly(log N)`, below every `L[1/3,c]` | open | orbit/generic bounds only exclude oracle-only or generic algorithms; ERH does not supply it |
 | Classical order-multiple oracle: a nonzero multiple of `ord_N(a)` with `poly(log N)` bits, in `poly(log N)` time | factoring in `BPP` via Bach/Miller; deterministic under ERH | open | ERH makes the reduction deterministic but does not produce the multiple |
-| `phi(N)` or `lambda(N)` oracle | factoring in polynomial time beyond the oracle (Miller/Bach--Miller--Shallit); deterministic under ERH | open; computing the value is equivalent to factoring | ERH supplies witnesses, not the value |
+| `phi(N)` or `lambda(N)` oracle | factoring in polynomial time beyond the oracle (Miller; Bach); deterministic under ERH | open; computing the value is equivalent to factoring | ERH supplies witnesses, not the value |
 | Dequantized abelian HSP over `Z` or `Z_N`, using the binary representation | order finding; hence factoring | open; no known technique | black-box lower bound against oracle-only HSP; Tang-style dequantization is for quantum linear algebra, not HSP |
 | Number-field-specific order algorithm at `L[1/3,c<1.90]` (class groups, units, L-values, ...) | a new factoring record by §1.3 | speculative; no known route | ERH nonvanishing does not provide the relation source or the group computation |
 | Classical discrete-log algorithm in `Z_N^*` at `L[1/3,c<1.90]` | a major breakthrough in a different problem; not known to imply factoring directly | open; generic DL bound `Omega(sqrt(p))` | Shoup's bound is for DL, not order finding; ERH does not give it |
@@ -432,10 +436,13 @@ arithmetic representation of `a^x mod N`, not just query answers.
 An order-multiple oracle is weaker than an exact order oracle but still enough:
 Bach's reduction and Miller's splitting use any nonzero multiple of the order
 (see `order-and-crt-reductions.md`). A `phi(N)` or `lambda(N)` oracle is also
-enough. Under ERH, these reductions are deterministic and polynomial beyond the
-oracle. The ERH/theta-model theorem can supply the analytic hypotheses for the
-reduction, but it cannot supply the multiple or the totient. So these are
-conditional statements of the form
+enough. Randomized polynomial-time factoring from `sigma(N)` or other divisor
+sums is known (Bach--Miller--Shallit), but those are different oracle inputs,
+not an order-finding algorithm. Under ERH, the totient/order-multiple
+reductions are deterministic and polynomial beyond the oracle. The
+ERH/theta-model theorem can supply the analytic hypotheses for the reduction,
+but it cannot supply the multiple or the totient. So these are conditional
+statements of the form
 
 ```
 (order multiple or phi(N) oracle) + ERH  =>  factoring in polynomial time,
@@ -502,8 +509,8 @@ the *analysis* of an existing route, but not the route itself.
 | AxiomMath ERH/theta-model gives an order-finding algorithm | **not implied**; no such algorithm | §4 |
 | ERH changes the black-box order-finding lower bound | **no** | §4.3 |
 | ERH changes the `L[1/3,1.90]` landscape | **no** | §4.4 |
-| Best per-input general-`N` classical constant | `1.9018836...` (MNFS, heuristic) | `faster-factoring-landscape.md` |
-| Best proved general factoring bound | `L[1/2,1]` expected (Lenstra--Pomerance) | `factoring-lower-bounds.md` |
+| Best published per-input general-`N` algorithm constant | `1.9018836...` (MNFS, heuristic) | `faster-factoring-landscape.md` |
+| Best proved general factoring bound | `L[1/2,1]` unconditional expected (Lenstra--Pomerance) | `factoring-lower-bounds.md` |
 | Published NFS/tower framework lower bound | `1.526286` | Zhu--Lv--Liu 2026; `factoring-lower-bounds.md` |
 
 ---

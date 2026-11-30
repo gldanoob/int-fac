@@ -272,7 +272,7 @@ The known algorithms and their exponents are:
 | Block Wiedemann (Coppersmith 1994) | `O(n·nnz)=n^{2+o(1)}` | `O(nb+nnz)` | `2` | proved, randomized |
 | Block Lanczos (Montgomery 1995) | `O(n·nnz)=n^{2+o(1)}` | `O(nb+nnz)` | `2` | proved, randomized |
 | Sparse Gaussian elimination | fill-dependent; worst `n^3` | fill can be `n^2` | no `<2` bound | no subquadratic guarantee |
-| Structured elimination + Wiedemann | reduces constants/core | core-dependent | `2` in the exponent | practical, not a theorem |
+| Structured elimination + Wiedemann | reduces constants/core | core-dependent | `2` in the exponent | practical; no proven sub-`2` core bound |
 | Dense fast MM (`ω_d`) | `n^{ω_d}` + `n^2` densify | `n^2` | `2` effectively | `ω_d<2` unproved; memory pins `2β` |
 | **Hypothetical sparse solver** | `n^{ω_s}`, `ω_s<2` | `n^{1+o(1)}` | `<2` | **no such solver known/proved** |
 
@@ -519,6 +519,10 @@ are the re-optimised parameters, not the `ω_s=2` values.
 
 For every `ω_s<5/3` the value is the same `1.8595360`, with the `5/3`
 parameters; the LA row is slack. The table stops at the plateau.
+
+An independent numerical min–max over `(α,β,γ,δ)` reproduces the same
+values: `1.9018836` at `ω_s=2`, `1.8718761` at `1.8`, and the flat
+`1.8595360` for `ω_s≤5/3`.
 
 Two features are worth pointing out.
 
@@ -798,6 +802,7 @@ For `ω_s<5/3` the table uses the `ω_s=5/3` parameters
   Factorization Factories and Batch NFS”, Google DeepMind working paper,
   5 Nov 2026.
 - `research/sub-190-survey.md`, `research/sub-190-search.md`,
+  `research/faster-factoring-landscape.md`,
   `research/coppersmith-mnfs-constant.md`,
   `research/mnfs-r44-combination.md` (the ledger conventions and the
   `1.9019` derivation used here).

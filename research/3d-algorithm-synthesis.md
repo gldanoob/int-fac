@@ -6,8 +6,8 @@ optionally composed with the multiple-number-field sieve (MNFS). It derives ever
 cost row in \(L_N[1/3,c]\) units, gives the final constant for the genuine and
 accounting models, and isolates the first failing row. The headline is:
 
-* A **genuine** 3D field norm cannot satisfy A1: the natural power-basis form
-  has rational height \(M^{r-1}\) and algebraic height \(M^{(r-1)(1+2H)}\).
+* The **natural power-basis** 3D field norm cannot satisfy A1: it has rational
+  height \(M^{r-1}\) and algebraic height \(M^{(r-1)(1+2H)}\).
   At \(r=3\) the whole-ledger guarded value is
   \[
   C=12^{1/3}=2.289428485\ldots,
@@ -76,7 +76,9 @@ The *main-sieve rows* are lower than the terminal rows: 1.661448 for the A1t
 fan and 2.093294 for the genuine mark fan. They are not binding because the
 terminal descent is field-specific for a genuine norm (Section 5.3); for the
 non-norm A1t object the fan survives only at the split algebraic guard, and the
-whole ledger still takes the maximum with the rational entry (1.817121). Model
+whole ledger still takes the maximum with the rational entry (1.817121). The
+1.722207 split value is checked exactly by (5.12); the 2.169845 genuine
+split-guard value is the one reported in `3d-mnfs-combination.md` §4.3. Model
 T is the ternary object of `terminal-3d-form.md` §3: it satisfies A1-size but
 is not a field norm (A6-field fails). Models C/D are the fully specified
 power-basis field norms; their supply and smoothness are still heuristic.
@@ -1052,7 +1054,7 @@ the thin value) the thin-box supply are all granted.
   \(C\propto m^{2/3}\). Separate boxes leave the max unchanged; any-one
   semantics leaves the leading order unchanged. Pairs do not help.
 * **Gaussian height.** \(C\propto(1+h_g)^{1/3}\) in every row, from the
-  coefficient factor \(M^{1+2h_g}\). At \(h_g=1\), Model B becomes
+  coefficient factor \(M^{1+2h_g}\). At \(h_g=1\), the A1-size object becomes
   \(12^{1/3}=2.289428\). The Gaussian exponent is not a free improvement; it
   is the price of the randomized field construction.
 
@@ -1086,12 +1088,14 @@ terminal row at *its* optimum, not at the main-sieve parameters.
 | terminal, guarded model | \(6^{1/3}\) | 1.817121 | **binds (guarded)** |
 
 The table prices the *main sieve* at its own optimum. It is not the final
-constant. The terminal descent is single-field and costs 1.679895 (free,
-\(\beta=0.839947\), \(\kappa=1.88988\), \(v=0.559965\)) or 1.817121 (guarded,
-\(\beta=0.605707\), \(\kappa=1.817121\)). Hence the end-to-end constant is
-**1.679895 free / 1.817121 guarded**. The main-sieve optimum 1.661448 is
-lower; at the shared terminal \(\beta\) the main linear-algebra row \(2\beta\)
-ties the terminal row.
+constant. The terminal descent is single-field for a genuine norm; the A1t
+object (Model T) also admits the split algebraic guard. The terminal row costs
+1.679895 (thin), 1.722207 (split algebraic) or 1.817121 (full, \(\beta=0.605707\),
+\(\kappa=1.817121\)). Hence the end-to-end constant is **1.679895 thin /
+1.722207 split / 1.817121 full**; the thin and split values require the
+non-norm A1t object, and the whole ledger with a rational entry is 1.817121.
+The main-sieve optimum 1.661448 is lower; at the shared terminal \(\beta\) the
+main linear-algebra row \(2\beta\) ties the terminal row.
 
 ### 6.2 Model C (degree-2 mark, free, \(r=3\))
 
@@ -1116,10 +1120,10 @@ terminal row at *its* optimum.
 | terminal, guarded model | \(12^{1/3}\) | 2.289428 | **binds (guarded)** |
 
 The table prices the *main sieve* at its own optimum. It is not the final
-constant. The terminal descent is single-field and costs 2.116535 (free,
-\(\beta=1.058267\), \(\kappa=2.38111\), \(v=0.705511\)) or 2.289428 (guarded,
-\(\beta=0.763143\), \(\kappa=2.289428\)). Hence the end-to-end constant is
-**2.116535 free / 2.289428 guarded**. Both are worse than MNFS 1.901884. The
+constant. The terminal descent is single-field; it costs 2.116535 (thin),
+2.169845 (split algebraic) or 2.289428 (full, \(\beta=0.763143\),
+\(\kappa=2.289428\)). Hence the end-to-end constant is **2.116535 thin /
+2.169845 split / 2.289428 full**. Both are worse than MNFS 1.901884. The
 main-sieve optimum 2.093294 is lower; at the shared terminal \(\beta\) the main
 linear-algebra row ties the terminal row.
 
@@ -1235,9 +1239,10 @@ sublattice sieve is therefore part of the algorithm, not a free choice.
 
 * **More coordinates with a degree-\((r-1)\) mark.** The height grows as
   \(r-1\), and the main-sieve constant (5.4) increases: \(2.093294\) at
-  \(r=3\), \(2.177113\) at \(r=4\); the end-to-end terminal values are
-  \(2.116535\) and \(2.201285\). This is the standard "higher-dimensional NFS
-  is worse for integers" fact (`sub-190-survey.md` §4.3).
+  \(r=3\), \(2.177113\) at \(r=4\); the thin end-to-end terminal values are
+  \(2.116535\) and \(2.201285\) (the guarded values are larger). This is the
+  standard "higher-dimensional NFS is worse for integers" fact
+  (`sub-190-survey.md` §4.3).
 * **Shared \(m\) pairs.** The loss multiplies by \(m\); the guarded constant
   scales as \(m^{2/3}\). No leading-order gain.
 * **Separate boxes for the fan.** The ledger is a max; adding boxes cannot

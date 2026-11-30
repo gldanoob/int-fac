@@ -31,8 +31,9 @@ H=(\log N)^{1/3}(\log\log N)^{2/3},
 \]
 
 with the optimal exponents, after the mandatory factor-two surplus (6.2),
-attaining the budget \(C_*+\frac{\log 2+\delta_0}{H}+o(1/H)\) for any fixed
-\(\delta_0>0\). The extra \(\log 2/H\) is the two-block column surplus; it is
+attaining the budget
+\(C_*+\frac{\log2+\delta_0}{H}+O(1/D)+o(1)\) for any fixed
+\(\delta_0>0\). The extra \(\log2/H\) is the two-block column surplus; it is
 lower order and does not change the coefficient. The binding rows are the
 rational scan \(2v\) and the sparse solve \(2c\), both with coefficient
 \(C_*\); the finite scan carries the \(o(1)\) surplus. The algebraic test
@@ -688,8 +689,9 @@ The exact optimal tuple is therefore short by a factor \(2\). This is the
 **first failing row** of the exact ledger, and it is a row/column count,
 not a coefficient row. The obstruction is the two-block column count: the
 column exponent \(c=r\) is the size of the larger block, but the actual
-count is the sum of two blocks of size \(e^{rH}\). A relation is one row, so
-\(e^{rH}\) rows cannot exceed \(2e^{rH}\) columns.
+count is the sum of two blocks of size \(e^{rH}\). With \(e^{rH}\) rows and
+\(2e^{rH}\) columns the rank is at most the number of rows; generically the
+rows are independent, so there is no left kernel.
 
 The full factor base has \(2e^{rH}\) columns; using all of them is a safe
 upper bound. If a fraction \(e^{-o(H)}\) of the columns is unused, the
@@ -724,11 +726,11 @@ is unchanged because \((\log2+\delta_0)/H=o(1)\). For any fixed
 \(\delta_0=o(H)\) and \(\delta_0\to\infty\)) gives a budget
 \(C_*+\epsilon+o(1)\); hence the infimum is \(C_*\).
 
-The actual nullity after the repair is
+The guaranteed nullity after the repair is at least
 
 \[
-R-C_{\rm col}
-=(e^{\delta_0}-1)\,2e^{rH}
+R-C_{\rm col}-o(C_{\rm col})
+=(e^{\delta_0}-1)\,2e^{rH}-o(e^{rH})
 =\Theta(e^{rH}),
 \]
 
@@ -1148,9 +1150,10 @@ At the exact tuple, the supply is \(e^{r_*H}\) rows and the matrix has
 supply row, or equivalently the existence of a kernel at the linear-algebra
 stage). The exact obstruction is the two-block column count: the column
 exponent \(c=r_*\) is the size of the larger block, but the actual count is
-the sum of two blocks of size \(e^{r_*H}\). A relation is one row, so
-\(e^{r_*H}\) rows cannot exceed \(2e^{r_*H}\) columns. A factor-two surplus
-is needed.
+the sum of two blocks of size \(e^{r_*H}\). With \(e^{r_*H}\) rows and
+\(2e^{r_*H}\) columns the rank is at most the number of rows; generically
+the rows are independent, so there is no left kernel. A factor-two surplus
+makes the row count exceed the column count and guarantees a left kernel.
 
 The repair (6.2) is
 
@@ -1164,13 +1167,13 @@ for fixed \(\delta_0>0\). This raises the scan to
 The finite budget at the optimal exponents, after this surplus, is therefore
 
 \[
-C_*+\frac{\log2+\delta_0}{H}+o(1/H),
+C_*+\frac{\log2+\delta_0}{H}+O(1/D)+o(1),
 \]
 
 which is \(C_*+o(1)\). There is **no coefficient-level correction** to
 \(1.9018836\). If a numerical finite-\(N\) budget is quoted, the correction
-is \(O(1/H)\); if an \(L[1/3,c]\) coefficient is quoted, it is exactly
-\(C_*\).
+is \(O(1/H)+O(1/D)+o(1)\); if an \(L[1/3,c]\) coefficient is quoted, it is
+exactly \(C_*\).
 
 ### 9.5 What the constant is not
 

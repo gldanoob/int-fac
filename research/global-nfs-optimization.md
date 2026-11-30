@@ -23,8 +23,8 @@ The headline is:
 > lowers the *terminal subledger* to \(6^{1/3}=1.8171205928\ldots\), but
 > that subledger is not a full factoring ledger: it omits the mandatory
 > relation-collection and linear-algebra rows. If a terminal descent is
-> made mandatory in addition to those rows, the infimum rises: with a
-> single rational side it is
+> made mandatory in addition to those rows, the required coefficient is
+> higher than \(C_0\): with a single rational side it is
 > \[
 > C_1=\left(\frac{1082+1603\sqrt{13}}{972}\right)^{1/3}
 >   =1.9183232609611560234\ldots,
@@ -43,7 +43,9 @@ The headline is:
 
 **Answer to the search.**  If "feasible point" means a point of the full
 per-input ledger, there is **none** with \(c<1.90\); the best is
-\(C_0=1.9018836119\ldots\).  If it means any point of the terminal
+\(C_0=1.9018836119\ldots\).  If the terminal descent is mandatory, the
+best is the joint rational-fan/terminal value \(C_J=1.9155368925\ldots\),
+also above \(1.90\).  If "feasible point" means any point of the terminal
 subledger, there is exactly one family below \(1.90\): the guarded
 \(R=3\) value \(6^{1/3}=1.8171205928\ldots\), under the open existence
 assumption (A6).  That is a descent-box price, not a factoring constant.
@@ -276,8 +278,12 @@ others are grid upper bounds):
 | \(0.05\) | \(1.9597703\ldots\) |
 | \(0.10\) | \(>2\) |
 
-So the infimum is at the boundary \(\sigma=0\), the MNFS point (1.8).
-Adding rational sides is not a route below \(1.90\).
+So the relation-block infimum is at the boundary \(\sigma=0\), the MNFS
+point (1.8).  Adding rational sides is not a route below \(1.90\).  In
+the combined mandatory-terminal ledger of §4.2 a small rational fan can
+lower the *maximum* by trading a higher \(C_{\text{rel}}\) for a lower
+terminal cost; that joint value is \(1.9155369\ldots\), still not below
+\(1.90\).
 
 **A cautionary shortcut.**  If one *pretends* the same \(e^{\eta H}\)
 algebraic fields can be reused for all \(e^{\sigma H}\) rational sides,
@@ -384,6 +390,12 @@ remains binding, and the global best is
 \boxed{C_0=1.9018836118648394\ldots}.
 \tag{4.2}
 \]
+Because the relation block is mandatory and its infimum is \(C_0\), this
+is also a lower bound for **every** full model point, with or without a
+terminal block.  The terminal variants below can only raise the maximum;
+they cannot go below \(C_0\).  This is the structural reason no full
+model point reaches \(1.90\).
+
 If the terminal degree is allowed to be independent of \(\delta_0\), the
 terminal cost is slightly lower,
 \[
@@ -429,7 +441,8 @@ The rows at \(b=b_0\), \(\delta=\delta_0\) are:
 | row | value |
 |---|---:|
 | relation scan / sparse solve \(2b_0\) | \(1.9018836118648394\ldots\) |
-| relation supply | \(1.9018836118648394\ldots\) |
+| relation supply \(a+s_R+s_A\) | \(1.9018836118648394\ldots\) |
+| relation column \(b_0\) | \(0.9509418059324197\ldots\) |
 | terminal supply \(2b_0-J\) | \(0.9345021568361031\ldots\) (slack) |
 | terminal cost \(b_0+J\) | \(1.9183232609611560\ldots\) (maximum) |
 
@@ -458,7 +471,10 @@ a^2&=\frac{1/\delta+\delta(b+\sigma/2)}{3},\\
 \]
 The first line is \(C_t=C\); the second is \(C=2(b+\sigma)\) with the
 terminal equality; the third is the supply optimum \(a=s_A\); the fourth
-is the supply equality with \(\eta=b-a\).  The relevant solution is
+is the supply equality with \(\eta=b-a\).  These are the equality
+constraints of the joint optimum; \(C\) is then minimized over the
+one-parameter family they leave, with the stationarity condition along
+that family.  A high-precision numerical minimization gives
 \[
 \begin{aligned}
 b&=0.9462418817698744\ldots, &
@@ -484,16 +500,16 @@ The rows at this point are:
 
 The binding rows are the relation supply/columns and the terminal cost;
 the relation test and the terminal supply are slack.  Thus the joint
-mandatory-terminal infimum is
+mandatory-terminal optimum with the shared degree is
 \[
 C_J=1.9155368925230400\ldots,
 \tag{4.7}
 \]
-below the single-side \(C_1=1.9183233\ldots\) but still above \(1.90\).
-The value is algebraic (the system (4.5) is algebraic); we quote it to
-high precision rather than as a simple radical.  The single-side \(C_1\)
-is the \(\sigma=0\) special case where the relation block cannot go below
-\(b_0\), so the two rows do not tie.
+below the single-side \(C_1=1.9183233\ldots\) but still above \(C_0\)
+and \(1.90\).  The value is algebraic (the system (4.5) is algebraic);
+we quote it to high precision rather than as a simple radical.  The
+single-side \(C_1\) is the \(\sigma=0\) special case where the relation
+block cannot go below \(b_0\), so the two rows do not tie.
 
 If the \(R=3\) form is not assumed (only the realized \(R=2\) terminal
 form is allowed), the terminal supply at \(b_0\) fails:
@@ -511,17 +527,19 @@ ledger has \(C=1.9229994270\ldots\).
 | MNFS + \(R=3\) terminal | optional | \(1.9018836119\) | relation supply; terminal not selected |
 | MNFS + \(R=3\) terminal | mandatory, single side, shared \(\kappa\) | \(1.9183232610\) | terminal cost + \(b\ge b_0\); terminal supply slack |
 | MNFS + \(R=3\) terminal | mandatory, single side, independent \(\kappa\) | \(1.9177643498\) | terminal cost + \(b\ge b_0\); terminal supply slack |
-| MNFS + rational fan + \(R=3\) terminal | mandatory, joint optimum | \(1.9155368925\) | relation supply/columns + terminal cost |
+| MNFS + rational fan + \(R=3\) terminal | mandatory, joint optimum, shared \(\kappa\) | \(1.9155368925\) | relation supply/columns + terminal cost |
 | \(R=2\) terminal only | only | \(1.9229994271\) | terminal supply + cost |
 | \(R=3\) terminal only, (A6), \(g\ge1\) | only | \(1.8171205928\) | terminal supply + \(g=1\) |
 | \(R=3\) terminal only, free width | only | \(1.6798947332\) | **invalid**: \(g<1\) |
 | \(R=3\) terminal only, \(m=2\) | only | \(2.8844991406\) | worse |
 | \(R=3\) terminal only, \(m=3\) | only | \(3.7797631497\) | worse |
 
-The only entry below \(1.90\) is the terminal-only \(R=3\) subledger.  It
-is not a point of the full model: it has no relation collection, no
-column matrix and no sparse solve, and it prices one descent box rather
-than the \(e^{s}\) relations needed for a dependency.  It also requires
+The only admissible entry below \(1.90\) is the terminal-only \(R=3\)
+subledger; the free-width rows are below \(1.90\) but invalid.  The
+\(R=3\) subledger is not a point of the full model: it has no relation
+collection, no column matrix and no sparse solve, and it prices one
+descent box rather than the \(e^{s}\) relations needed for a dependency.
+It also requires
 (A6).  Using it as the relation source would multiply the cost by the
 column count and lose the gain.
 
@@ -563,12 +581,15 @@ a+s_R+s_A\le 2v
 \(2\max(r,a+\eta)\le C\) and the scan row \(2v\le C\).  At the equality
 point all three tie; the AM–GM chain (1.5) then gives
 \(C^3\ge(92+26\sqrt{13})/27>1.90^3\).  The algebraic-test row is slack;
-making smoothness tests cheaper does not help.  For the mandatory-terminal
-ledger \(C_1\), the forbidding inequality is the terminal raw-draw row
-\(C\ge b+J\) together with \(b\ge b_0\); the terminal supply is slack.
+making smoothness tests cheaper does not help.  For the single-side
+mandatory-terminal ledger \(C_1\), the forbidding inequality is the
+terminal raw-draw row \(C\ge b+J\) together with \(b\ge b_0\); the
+terminal supply is slack.  For the joint \(C_J\), the relation
+supply/columns and the terminal cost both bind.
 
-**What would be needed to go below \(1.90\).**  The gap is \(0.00188\).
-Within this model, one would need one of:
+**What would be needed to go below \(1.90\).**  For the global best \(C_0\)
+the gap is \(0.00188\); for the mandatory-terminal \(C_J\) it is
+\(0.01554\).  Within this model, one would need one of:
 
 1. a sparse linear-algebra exponent \(\omega<2\), since the sparse solve
    \(2s\) ties with the sieve at the optimum; a model calculation in
@@ -638,6 +659,11 @@ factoring.
 10. **No r44 auxiliary/timer rows.**  They are outside this model.  Their
     known constants are above \(1.943\), so including them cannot lower
     the maximum.
+11. **Mandatory relation block.**  A model point must contain the relation
+    collection, the column matrix and the sparse solve; the terminal
+    block is optional.  The terminal-only system is a subledger, not a
+    model point.  This is why the global lower bound is the relation-block
+    infimum \(C_0\), not the smaller terminal-only \(6^{1/3}\).
 
 What is proved here is only the algebraic optimization conditional on
 these assumptions.  The MNFS submodel's inequalities and the exact
@@ -650,7 +676,9 @@ and the \(1.8171\) subledger is not a sub-\(1.90\) factoring algorithm.
 
 The following standard-library `decimal` script reproduces the constants
 and the row table.  It uses 80 digits; the exact polynomial and radical
-forms are checked separately by the integer certificate in §5.
+forms are checked separately by the integer certificate in §5.  The joint
+value \(C_J\) of §4.2 is the solution of the algebraic system (4.5); a
+root-finder on that system reproduces the quoted digits.
 
 ```python
 from decimal import Decimal as D, getcontext
